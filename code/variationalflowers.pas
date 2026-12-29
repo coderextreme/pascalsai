@@ -67,18 +67,22 @@ type
     FField_values: TMFFloat;
     FBack_values: TMFFloat;
     FDirty_values: Boolean;
+    FFlushing_values: Boolean;
     Fvariations: TScript42Script_MFFloatArray;
     FField_variations: TMFFloat;
     FBack_variations: TMFFloat;
     FDirty_variations: Boolean;
+    FFlushing_variations: Boolean;
     Flastframe: Single;
     FField_lastframe: TSFFloat;
     FBack_lastframe: TSFFloat;
     FDirty_lastframe: Boolean;
+    FFlushing_lastframe: Boolean;
     Fupdaterate: Single;
     FField_updaterate: TSFFloat;
     FBack_updaterate: TSFFloat;
     FDirty_updaterate: Boolean;
+    FFlushing_updaterate: Boolean;
     FMasterGain: Single;
     FTimers: TScript42Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -179,18 +183,22 @@ begin
   FField_values := nil;
   FBack_values := TMFFloat.CreateUndefined(nil, False, 'values');
   FDirty_values := False;
+  FFlushing_values := False;
   Fvariations := nil;
   FField_variations := nil;
   FBack_variations := TMFFloat.CreateUndefined(nil, False, 'variations');
   FDirty_variations := False;
+  FFlushing_variations := False;
   Flastframe := 0.0;
   FField_lastframe := nil;
   FBack_lastframe := TSFFloat.Create(nil, False, 'lastframe', 0.0);
   FDirty_lastframe := False;
+  FFlushing_lastframe := False;
   Fupdaterate := 0.0;
   FField_updaterate := nil;
   FBack_updaterate := TSFFloat.Create(nil, False, 'updaterate', 0.0);
   FDirty_updaterate := False;
+  FFlushing_updaterate := False;
   FField_values := AField_values;
   if AField_values <> nil then
   begin
@@ -252,10 +260,15 @@ begin
         FField_values.Items.Add(Fvalues[_i]);
         FBack_values.Items.Add(Fvalues[_i]);
       end;
-      if (FField_values.ParentNode is TX3DNode) and (TX3DNode(FField_values.ParentNode).Scene <> nil) then
-        FField_values.EventOut.Send(FBack_values, TX3DNode(FField_values.ParentNode).Scene.NextEventTime)
-      else
-        FField_values.EventOut.Send(FBack_values, Time);
+      FFlushing_values := True;
+      try
+        if (FField_values.ParentNode is TX3DNode) and (TX3DNode(FField_values.ParentNode).Scene <> nil) then
+          FField_values.EventOut.Send(FBack_values, TX3DNode(FField_values.ParentNode).Scene.NextEventTime)
+        else
+          FField_values.EventOut.Send(FBack_values, Time);
+      finally
+        FFlushing_values := False;
+      end;
     end;
   end;
   if FDirty_variations then
@@ -270,10 +283,15 @@ begin
         FField_variations.Items.Add(Fvariations[_i]);
         FBack_variations.Items.Add(Fvariations[_i]);
       end;
-      if (FField_variations.ParentNode is TX3DNode) and (TX3DNode(FField_variations.ParentNode).Scene <> nil) then
-        FField_variations.EventOut.Send(FBack_variations, TX3DNode(FField_variations.ParentNode).Scene.NextEventTime)
-      else
-        FField_variations.EventOut.Send(FBack_variations, Time);
+      FFlushing_variations := True;
+      try
+        if (FField_variations.ParentNode is TX3DNode) and (TX3DNode(FField_variations.ParentNode).Scene <> nil) then
+          FField_variations.EventOut.Send(FBack_variations, TX3DNode(FField_variations.ParentNode).Scene.NextEventTime)
+        else
+          FField_variations.EventOut.Send(FBack_variations, Time);
+      finally
+        FFlushing_variations := False;
+      end;
     end;
   end;
   if FDirty_lastframe then
@@ -283,10 +301,15 @@ begin
     begin
       FField_lastframe.Value := Flastframe;
       FBack_lastframe.Value := Flastframe;
-      if (FField_lastframe.ParentNode is TX3DNode) and (TX3DNode(FField_lastframe.ParentNode).Scene <> nil) then
-        FField_lastframe.EventOut.Send(FBack_lastframe, TX3DNode(FField_lastframe.ParentNode).Scene.NextEventTime)
-      else
-        FField_lastframe.EventOut.Send(FBack_lastframe, Time);
+      FFlushing_lastframe := True;
+      try
+        if (FField_lastframe.ParentNode is TX3DNode) and (TX3DNode(FField_lastframe.ParentNode).Scene <> nil) then
+          FField_lastframe.EventOut.Send(FBack_lastframe, TX3DNode(FField_lastframe.ParentNode).Scene.NextEventTime)
+        else
+          FField_lastframe.EventOut.Send(FBack_lastframe, Time);
+      finally
+        FFlushing_lastframe := False;
+      end;
     end;
   end;
   if FDirty_updaterate then
@@ -296,10 +319,15 @@ begin
     begin
       FField_updaterate.Value := Fupdaterate;
       FBack_updaterate.Value := Fupdaterate;
-      if (FField_updaterate.ParentNode is TX3DNode) and (TX3DNode(FField_updaterate.ParentNode).Scene <> nil) then
-        FField_updaterate.EventOut.Send(FBack_updaterate, TX3DNode(FField_updaterate.ParentNode).Scene.NextEventTime)
-      else
-        FField_updaterate.EventOut.Send(FBack_updaterate, Time);
+      FFlushing_updaterate := True;
+      try
+        if (FField_updaterate.ParentNode is TX3DNode) and (TX3DNode(FField_updaterate.ParentNode).Scene <> nil) then
+          FField_updaterate.EventOut.Send(FBack_updaterate, TX3DNode(FField_updaterate.ParentNode).Scene.NextEventTime)
+        else
+          FField_updaterate.EventOut.Send(FBack_updaterate, Time);
+      finally
+        FFlushing_updaterate := False;
+      end;
     end;
   end;
 end;

@@ -1153,6 +1153,7 @@ end;
 
 procedure TScript333Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   if (TSFBool(Value)).Value = False then
   begin
     Exit;
@@ -1688,6 +1689,7 @@ end;
 
 procedure TScript337Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   if (TSFBool(Value)).Value = False then
   begin
     Exit;
@@ -2192,6 +2194,7 @@ end;
 
 procedure TScript341Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   if (TSFBool(Value)).Value = False then
   begin
     Exit;
@@ -2721,6 +2724,7 @@ end;
 
 procedure TScript344Script.Set_MassProjectileWeight(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFFloat) then Exit;
   FMassProjectileWeight := (TSFFloat(Value)).Value;
   WriteLn('new MassProjectileWeight =' + FloatToStr(FMassProjectileWeight));
   FlushOutputs(Time);
@@ -2728,6 +2732,7 @@ end;
 
 procedure TScript344Script.Set_MassCounterWeight(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFFloat) then Exit;
   FMassCounterWeight := (TSFFloat(Value)).Value;
   WriteLn('new MassCounterWeight =' + FloatToStr(FMassCounterWeight));
   FlushOutputs(Time);
@@ -2741,6 +2746,7 @@ var
   y: Single;
   z: Integer;
 begin
+  if not (Value is TSFFloat) then Exit;
   TrebuchetHeight := 45;
   Height := 25;
   x := 2 * FMassCounterWeight / FMassProjectileWeight * Height * (TSFFloat(Value)).Value - 0.5 * TrebuchetHeight;

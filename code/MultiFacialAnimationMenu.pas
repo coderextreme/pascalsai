@@ -91,18 +91,22 @@ type
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
     FDirty_fraction: Boolean;
+    FFlushing_fraction: Boolean;
     FdiffuseColor: TVector3;
     FField_diffuseColor: TSFColor;
     FBack_diffuseColor: TSFColor;
     FDirty_diffuseColor: Boolean;
+    FFlushing_diffuseColor: Boolean;
     Fchecked: Boolean;
     FField_checked: TSFBool;
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
+    FFlushing_checked: Boolean;
     Fadapters: TScript3009Script_MFNodeArray;
     FField_adapters: TMFNode;
     FBack_adapters: TMFNode;
     FDirty_adapters: Boolean;
+    FFlushing_adapters: Boolean;
     FMasterGain: Single;
     FTimers: TScript3009Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -1889,18 +1893,22 @@ begin
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
   FDirty_fraction := False;
+  FFlushing_fraction := False;
   FdiffuseColor := Vector3(0, 0, 0);
   FField_diffuseColor := nil;
   FBack_diffuseColor := TSFColor.Create(nil, False, 'diffuseColor', Vector3(0, 0, 0));
   FDirty_diffuseColor := False;
+  FFlushing_diffuseColor := False;
   Fchecked := False;
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FFlushing_checked := False;
   Fadapters := nil;
   FField_adapters := nil;
   FBack_adapters := TMFNode.CreateUndefined(nil, False, 'adapters');
   FDirty_adapters := False;
+  FFlushing_adapters := False;
   FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
@@ -1954,10 +1962,15 @@ begin
     begin
       FField_fraction.Value := Ffraction;
       FBack_fraction.Value := Ffraction;
-      if (FField_fraction.ParentNode is TX3DNode) and (TX3DNode(FField_fraction.ParentNode).Scene <> nil) then
-        FField_fraction.EventOut.Send(FBack_fraction, TX3DNode(FField_fraction.ParentNode).Scene.NextEventTime)
-      else
-        FField_fraction.EventOut.Send(FBack_fraction, Time);
+      FFlushing_fraction := True;
+      try
+        if (FField_fraction.ParentNode is TX3DNode) and (TX3DNode(FField_fraction.ParentNode).Scene <> nil) then
+          FField_fraction.EventOut.Send(FBack_fraction, TX3DNode(FField_fraction.ParentNode).Scene.NextEventTime)
+        else
+          FField_fraction.EventOut.Send(FBack_fraction, Time);
+      finally
+        FFlushing_fraction := False;
+      end;
     end;
   end;
   if FDirty_diffuseColor then
@@ -1967,10 +1980,15 @@ begin
     begin
       FField_diffuseColor.Value := FdiffuseColor;
       FBack_diffuseColor.Value := FdiffuseColor;
-      if (FField_diffuseColor.ParentNode is TX3DNode) and (TX3DNode(FField_diffuseColor.ParentNode).Scene <> nil) then
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, TX3DNode(FField_diffuseColor.ParentNode).Scene.NextEventTime)
-      else
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, Time);
+      FFlushing_diffuseColor := True;
+      try
+        if (FField_diffuseColor.ParentNode is TX3DNode) and (TX3DNode(FField_diffuseColor.ParentNode).Scene <> nil) then
+          FField_diffuseColor.EventOut.Send(FBack_diffuseColor, TX3DNode(FField_diffuseColor.ParentNode).Scene.NextEventTime)
+        else
+          FField_diffuseColor.EventOut.Send(FBack_diffuseColor, Time);
+      finally
+        FFlushing_diffuseColor := False;
+      end;
     end;
   end;
   if FDirty_checked then
@@ -1980,10 +1998,15 @@ begin
     begin
       FField_checked.Value := Fchecked;
       FBack_checked.Value := Fchecked;
-      if (FField_checked.ParentNode is TX3DNode) and (TX3DNode(FField_checked.ParentNode).Scene <> nil) then
-        FField_checked.EventOut.Send(FBack_checked, TX3DNode(FField_checked.ParentNode).Scene.NextEventTime)
-      else
-        FField_checked.EventOut.Send(FBack_checked, Time);
+      FFlushing_checked := True;
+      try
+        if (FField_checked.ParentNode is TX3DNode) and (TX3DNode(FField_checked.ParentNode).Scene <> nil) then
+          FField_checked.EventOut.Send(FBack_checked, TX3DNode(FField_checked.ParentNode).Scene.NextEventTime)
+        else
+          FField_checked.EventOut.Send(FBack_checked, Time);
+      finally
+        FFlushing_checked := False;
+      end;
     end;
   end;
   if FDirty_adapters then
@@ -1998,10 +2021,15 @@ begin
         FField_adapters.Add(Fadapters[_i]);
         FBack_adapters.Add(Fadapters[_i]);
       end;
-      if (FField_adapters.ParentNode is TX3DNode) and (TX3DNode(FField_adapters.ParentNode).Scene <> nil) then
-        FField_adapters.EventOut.Send(FBack_adapters, TX3DNode(FField_adapters.ParentNode).Scene.NextEventTime)
-      else
-        FField_adapters.EventOut.Send(FBack_adapters, Time);
+      FFlushing_adapters := True;
+      try
+        if (FField_adapters.ParentNode is TX3DNode) and (TX3DNode(FField_adapters.ParentNode).Scene <> nil) then
+          FField_adapters.EventOut.Send(FBack_adapters, TX3DNode(FField_adapters.ParentNode).Scene.NextEventTime)
+        else
+          FField_adapters.EventOut.Send(FBack_adapters, Time);
+      finally
+        FFlushing_adapters := False;
+      end;
     end;
   end;
 end;
@@ -2500,6 +2528,7 @@ var
   num_adapters: Integer;
   adapter: Integer;
 begin
+  if not (Value is TSFTime) then Exit;
   if (((TSFTime(Value)).Value) <> 0) then
   begin
     Fchecked := not (Fchecked);

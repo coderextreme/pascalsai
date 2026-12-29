@@ -857,6 +857,7 @@ procedure TScript60Script.Set_rightstring(Value: TX3DField; const Time: TX3DTime
 var
   _mf1: TScript60Script_MFStringArray;
 begin
+  if not (Value is TSFString) then Exit;
   SetLength(_mf1, 1);
   _mf1[0] := (TSFString(Value)).Value;
   Frightlines := _mf1;
@@ -1354,6 +1355,7 @@ procedure TScript63Script.Set_upstring(Value: TX3DField; const Time: TX3DTime);
 var
   _mf1: TScript63Script_MFStringArray;
 begin
+  if not (Value is TSFString) then Exit;
   SetLength(_mf1, 1);
   _mf1[0] := (TSFString(Value)).Value;
   Fuplines := _mf1;
@@ -1851,6 +1853,7 @@ procedure TScript66Script.Set_centerstring(Value: TX3DField; const Time: TX3DTim
 var
   _mf1: TScript66Script_MFStringArray;
 begin
+  if not (Value is TSFString) then Exit;
   SetLength(_mf1, 1);
   _mf1[0] := (TSFString(Value)).Value;
   Fcenterlines := _mf1;

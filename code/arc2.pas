@@ -67,14 +67,17 @@ type
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fold: TVector3;
     FField_old: TSFVec3f;
     FBack_old: TSFVec3f;
     FDirty_old: Boolean;
+    FFlushing_old: Boolean;
     FkeyValue: TScript17Script_MFVec3Array;
     FField_keyValue: TMFVec3f;
     FBack_keyValue: TMFVec3f;
     FDirty_keyValue: Boolean;
+    FFlushing_keyValue: Boolean;
     FMasterGain: Single;
     FTimers: TScript17Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -151,14 +154,17 @@ type
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fold: TVector3;
     FField_old: TSFVec3f;
     FBack_old: TSFVec3f;
     FDirty_old: Boolean;
+    FFlushing_old: Boolean;
     FkeyValue: TScript35Script_MFVec3Array;
     FField_keyValue: TMFVec3f;
     FBack_keyValue: TMFVec3f;
     FDirty_keyValue: Boolean;
+    FFlushing_keyValue: Boolean;
     FMasterGain: Single;
     FTimers: TScript35Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -358,14 +364,17 @@ begin
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fold := Vector3(0, 0, 0);
   FField_old := nil;
   FBack_old := TSFVec3f.Create(nil, False, 'old', Vector3(0, 0, 0));
   FDirty_old := False;
+  FFlushing_old := False;
   FkeyValue := nil;
   FField_keyValue := nil;
   FBack_keyValue := TMFVec3f.CreateUndefined(nil, False, 'keyValue');
   FDirty_keyValue := False;
+  FFlushing_keyValue := False;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_old := AField_old;
@@ -414,10 +423,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_old then
@@ -427,10 +441,15 @@ begin
     begin
       FField_old.Value := Fold;
       FBack_old.Value := Fold;
-      if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
-        FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
-      else
-        FField_old.EventOut.Send(FBack_old, Time);
+      FFlushing_old := True;
+      try
+        if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
+          FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
+        else
+          FField_old.EventOut.Send(FBack_old, Time);
+      finally
+        FFlushing_old := False;
+      end;
     end;
   end;
   if FDirty_keyValue then
@@ -445,10 +464,15 @@ begin
         FField_keyValue.Items.Add(FkeyValue[_i]);
         FBack_keyValue.Items.Add(FkeyValue[_i]);
       end;
-      if (FField_keyValue.ParentNode is TX3DNode) and (TX3DNode(FField_keyValue.ParentNode).Scene <> nil) then
-        FField_keyValue.EventOut.Send(FBack_keyValue, TX3DNode(FField_keyValue.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValue.EventOut.Send(FBack_keyValue, Time);
+      FFlushing_keyValue := True;
+      try
+        if (FField_keyValue.ParentNode is TX3DNode) and (TX3DNode(FField_keyValue.ParentNode).Scene <> nil) then
+          FField_keyValue.EventOut.Send(FBack_keyValue, TX3DNode(FField_keyValue.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValue.EventOut.Send(FBack_keyValue, Time);
+      finally
+        FFlushing_keyValue := False;
+      end;
     end;
   end;
 end;
@@ -903,14 +927,17 @@ begin
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fold := Vector3(0, 0, 0);
   FField_old := nil;
   FBack_old := TSFVec3f.Create(nil, False, 'old', Vector3(0, 0, 0));
   FDirty_old := False;
+  FFlushing_old := False;
   FkeyValue := nil;
   FField_keyValue := nil;
   FBack_keyValue := TMFVec3f.CreateUndefined(nil, False, 'keyValue');
   FDirty_keyValue := False;
+  FFlushing_keyValue := False;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_old := AField_old;
@@ -959,10 +986,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_old then
@@ -972,10 +1004,15 @@ begin
     begin
       FField_old.Value := Fold;
       FBack_old.Value := Fold;
-      if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
-        FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
-      else
-        FField_old.EventOut.Send(FBack_old, Time);
+      FFlushing_old := True;
+      try
+        if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
+          FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
+        else
+          FField_old.EventOut.Send(FBack_old, Time);
+      finally
+        FFlushing_old := False;
+      end;
     end;
   end;
   if FDirty_keyValue then
@@ -990,10 +1027,15 @@ begin
         FField_keyValue.Items.Add(FkeyValue[_i]);
         FBack_keyValue.Items.Add(FkeyValue[_i]);
       end;
-      if (FField_keyValue.ParentNode is TX3DNode) and (TX3DNode(FField_keyValue.ParentNode).Scene <> nil) then
-        FField_keyValue.EventOut.Send(FBack_keyValue, TX3DNode(FField_keyValue.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValue.EventOut.Send(FBack_keyValue, Time);
+      FFlushing_keyValue := True;
+      try
+        if (FField_keyValue.ParentNode is TX3DNode) and (TX3DNode(FField_keyValue.ParentNode).Scene <> nil) then
+          FField_keyValue.EventOut.Send(FBack_keyValue, TX3DNode(FField_keyValue.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValue.EventOut.Send(FBack_keyValue, Time);
+      finally
+        FFlushing_keyValue := False;
+      end;
     end;
   end;
 end;
@@ -2011,11 +2053,13 @@ end;
 
 procedure TScript52Script.Set_startpoint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   Recompute_and_route((TSFVec3f(Value)).Value, GetNodeVec3(Fendnode, 'translation'), Time);
 end;
 
 procedure TScript52Script.Set_endpoint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   Recompute_and_route(GetNodeVec3(Fstartnode, 'translation'), (TSFVec3f(Value)).Value, Time);
 end;
 

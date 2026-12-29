@@ -76,6 +76,7 @@ type
     FField_lotteryTickets: TMFString;
     FBack_lotteryTickets: TMFString;
     FDirty_lotteryTickets: Boolean;
+    FFlushing_lotteryTickets: Boolean;
     FLastTime_set_lotteryTickets: TX3DTime;
     FMasterGain: Single;
     FTimers: TScript21Script_JsTimerArray;
@@ -160,6 +161,7 @@ begin
   FField_lotteryTickets := nil;
   FBack_lotteryTickets := TMFString.CreateUndefined(nil, False, 'lotteryTickets');
   FDirty_lotteryTickets := False;
+  FFlushing_lotteryTickets := False;
   FLastTime_set_lotteryTickets := TX3DTime.Oldest;
   FField_lotteryTickets := AField_lotteryTickets;
   if AField_lotteryTickets <> nil then
@@ -215,10 +217,15 @@ begin
         FField_lotteryTickets.Items.Add(FlotteryTickets[_i]);
         FBack_lotteryTickets.Items.Add(FlotteryTickets[_i]);
       end;
-      if (FField_lotteryTickets.ParentNode is TX3DNode) and (TX3DNode(FField_lotteryTickets.ParentNode).Scene <> nil) then
-        FField_lotteryTickets.EventOut.Send(FBack_lotteryTickets, TX3DNode(FField_lotteryTickets.ParentNode).Scene.NextEventTime)
-      else
-        FField_lotteryTickets.EventOut.Send(FBack_lotteryTickets, Time);
+      FFlushing_lotteryTickets := True;
+      try
+        if (FField_lotteryTickets.ParentNode is TX3DNode) and (TX3DNode(FField_lotteryTickets.ParentNode).Scene <> nil) then
+          FField_lotteryTickets.EventOut.Send(FBack_lotteryTickets, TX3DNode(FField_lotteryTickets.ParentNode).Scene.NextEventTime)
+        else
+          FField_lotteryTickets.EventOut.Send(FBack_lotteryTickets, Time);
+      finally
+        FFlushing_lotteryTickets := False;
+      end;
     end;
   end;
 end;
@@ -666,6 +673,7 @@ procedure TScript21Script.Set_lotteryTickets(Value: TX3DField; const Time: TX3DT
 var
   _arg_value: TScript21Script_MFStringArray;
 begin
+  if FFlushing_lotteryTickets then Exit;
   if (Time.Seconds = FLastTime_set_lotteryTickets.Seconds) and (Time.PlusTicks = FLastTime_set_lotteryTickets.PlusTicks) then Exit;
   FLastTime_set_lotteryTickets := Time;
   _arg_value := FieldToMFString(Value);

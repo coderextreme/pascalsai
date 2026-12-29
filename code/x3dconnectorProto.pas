@@ -805,11 +805,13 @@ end;
 
 procedure TScript69Script.Set_startpoint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   Recompute_and_route((TSFVec3f(Value)).Value, GetNodeVec3(Fendnode, 'translation'), Time);
 end;
 
 procedure TScript69Script.Set_endpoint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   Recompute_and_route(GetNodeVec3(Fstartnode, 'translation'), (TSFVec3f(Value)).Value, Time);
 end;
 

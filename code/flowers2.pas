@@ -92,30 +92,37 @@ type
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
     FDirty_coordinates: Boolean;
+    FFlushing_coordinates: Boolean;
     FcoordIndexes: TScript32Script_MFInt32Array;
     FField_coordIndexes: TMFInt32;
     FBack_coordIndexes: TMFInt32;
     FDirty_coordIndexes: Boolean;
+    FFlushing_coordIndexes: Boolean;
     Fe: Single;
     FField_e: TSFFloat;
     FBack_e: TSFFloat;
     FDirty_e: Boolean;
+    FFlushing_e: Boolean;
     Ff: Single;
     FField_f: TSFFloat;
     FBack_f: TSFFloat;
     FDirty_f: Boolean;
+    FFlushing_f: Boolean;
     Fg: Single;
     FField_g: TSFFloat;
     FBack_g: TSFFloat;
     FDirty_g: Boolean;
+    FFlushing_g: Boolean;
     Fh: Single;
     FField_h: TSFFloat;
     FBack_h: TSFFloat;
     FDirty_h: Boolean;
+    FFlushing_h: Boolean;
     Fresolution: Int32;
     FField_resolution: TSFInt32;
     FBack_resolution: TSFInt32;
     FDirty_resolution: Boolean;
+    FFlushing_resolution: Boolean;
     FMasterGain: Single;
     FTimers: TScript32Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -220,30 +227,37 @@ begin
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
   FDirty_coordinates := False;
+  FFlushing_coordinates := False;
   FcoordIndexes := nil;
   FField_coordIndexes := nil;
   FBack_coordIndexes := TMFInt32.CreateUndefined(nil, False, 'coordIndexes');
   FDirty_coordIndexes := False;
+  FFlushing_coordIndexes := False;
   Fe := 0.0;
   FField_e := nil;
   FBack_e := TSFFloat.Create(nil, False, 'e', 0.0);
   FDirty_e := False;
+  FFlushing_e := False;
   Ff := 0.0;
   FField_f := nil;
   FBack_f := TSFFloat.Create(nil, False, 'f', 0.0);
   FDirty_f := False;
+  FFlushing_f := False;
   Fg := 0.0;
   FField_g := nil;
   FBack_g := TSFFloat.Create(nil, False, 'g', 0.0);
   FDirty_g := False;
+  FFlushing_g := False;
   Fh := 0.0;
   FField_h := nil;
   FBack_h := TSFFloat.Create(nil, False, 'h', 0.0);
   FDirty_h := False;
+  FFlushing_h := False;
   Fresolution := 0;
   FField_resolution := nil;
   FBack_resolution := TSFInt32.Create(nil, False, 'resolution', 0);
   FDirty_resolution := False;
+  FFlushing_resolution := False;
   FField_coordinates := AField_coordinates;
   if AField_coordinates <> nil then
   begin
@@ -314,10 +328,15 @@ begin
         FField_coordinates.Items.Add(Fcoordinates[_i]);
         FBack_coordinates.Items.Add(Fcoordinates[_i]);
       end;
-      if (FField_coordinates.ParentNode is TX3DNode) and (TX3DNode(FField_coordinates.ParentNode).Scene <> nil) then
-        FField_coordinates.EventOut.Send(FBack_coordinates, TX3DNode(FField_coordinates.ParentNode).Scene.NextEventTime)
-      else
-        FField_coordinates.EventOut.Send(FBack_coordinates, Time);
+      FFlushing_coordinates := True;
+      try
+        if (FField_coordinates.ParentNode is TX3DNode) and (TX3DNode(FField_coordinates.ParentNode).Scene <> nil) then
+          FField_coordinates.EventOut.Send(FBack_coordinates, TX3DNode(FField_coordinates.ParentNode).Scene.NextEventTime)
+        else
+          FField_coordinates.EventOut.Send(FBack_coordinates, Time);
+      finally
+        FFlushing_coordinates := False;
+      end;
     end;
   end;
   if FDirty_coordIndexes then
@@ -332,10 +351,15 @@ begin
         FField_coordIndexes.Items.Add(FcoordIndexes[_i]);
         FBack_coordIndexes.Items.Add(FcoordIndexes[_i]);
       end;
-      if (FField_coordIndexes.ParentNode is TX3DNode) and (TX3DNode(FField_coordIndexes.ParentNode).Scene <> nil) then
-        FField_coordIndexes.EventOut.Send(FBack_coordIndexes, TX3DNode(FField_coordIndexes.ParentNode).Scene.NextEventTime)
-      else
-        FField_coordIndexes.EventOut.Send(FBack_coordIndexes, Time);
+      FFlushing_coordIndexes := True;
+      try
+        if (FField_coordIndexes.ParentNode is TX3DNode) and (TX3DNode(FField_coordIndexes.ParentNode).Scene <> nil) then
+          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, TX3DNode(FField_coordIndexes.ParentNode).Scene.NextEventTime)
+        else
+          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, Time);
+      finally
+        FFlushing_coordIndexes := False;
+      end;
     end;
   end;
   if FDirty_e then
@@ -345,10 +369,15 @@ begin
     begin
       FField_e.Value := Fe;
       FBack_e.Value := Fe;
-      if (FField_e.ParentNode is TX3DNode) and (TX3DNode(FField_e.ParentNode).Scene <> nil) then
-        FField_e.EventOut.Send(FBack_e, TX3DNode(FField_e.ParentNode).Scene.NextEventTime)
-      else
-        FField_e.EventOut.Send(FBack_e, Time);
+      FFlushing_e := True;
+      try
+        if (FField_e.ParentNode is TX3DNode) and (TX3DNode(FField_e.ParentNode).Scene <> nil) then
+          FField_e.EventOut.Send(FBack_e, TX3DNode(FField_e.ParentNode).Scene.NextEventTime)
+        else
+          FField_e.EventOut.Send(FBack_e, Time);
+      finally
+        FFlushing_e := False;
+      end;
     end;
   end;
   if FDirty_f then
@@ -358,10 +387,15 @@ begin
     begin
       FField_f.Value := Ff;
       FBack_f.Value := Ff;
-      if (FField_f.ParentNode is TX3DNode) and (TX3DNode(FField_f.ParentNode).Scene <> nil) then
-        FField_f.EventOut.Send(FBack_f, TX3DNode(FField_f.ParentNode).Scene.NextEventTime)
-      else
-        FField_f.EventOut.Send(FBack_f, Time);
+      FFlushing_f := True;
+      try
+        if (FField_f.ParentNode is TX3DNode) and (TX3DNode(FField_f.ParentNode).Scene <> nil) then
+          FField_f.EventOut.Send(FBack_f, TX3DNode(FField_f.ParentNode).Scene.NextEventTime)
+        else
+          FField_f.EventOut.Send(FBack_f, Time);
+      finally
+        FFlushing_f := False;
+      end;
     end;
   end;
   if FDirty_g then
@@ -371,10 +405,15 @@ begin
     begin
       FField_g.Value := Fg;
       FBack_g.Value := Fg;
-      if (FField_g.ParentNode is TX3DNode) and (TX3DNode(FField_g.ParentNode).Scene <> nil) then
-        FField_g.EventOut.Send(FBack_g, TX3DNode(FField_g.ParentNode).Scene.NextEventTime)
-      else
-        FField_g.EventOut.Send(FBack_g, Time);
+      FFlushing_g := True;
+      try
+        if (FField_g.ParentNode is TX3DNode) and (TX3DNode(FField_g.ParentNode).Scene <> nil) then
+          FField_g.EventOut.Send(FBack_g, TX3DNode(FField_g.ParentNode).Scene.NextEventTime)
+        else
+          FField_g.EventOut.Send(FBack_g, Time);
+      finally
+        FFlushing_g := False;
+      end;
     end;
   end;
   if FDirty_h then
@@ -384,10 +423,15 @@ begin
     begin
       FField_h.Value := Fh;
       FBack_h.Value := Fh;
-      if (FField_h.ParentNode is TX3DNode) and (TX3DNode(FField_h.ParentNode).Scene <> nil) then
-        FField_h.EventOut.Send(FBack_h, TX3DNode(FField_h.ParentNode).Scene.NextEventTime)
-      else
-        FField_h.EventOut.Send(FBack_h, Time);
+      FFlushing_h := True;
+      try
+        if (FField_h.ParentNode is TX3DNode) and (TX3DNode(FField_h.ParentNode).Scene <> nil) then
+          FField_h.EventOut.Send(FBack_h, TX3DNode(FField_h.ParentNode).Scene.NextEventTime)
+        else
+          FField_h.EventOut.Send(FBack_h, Time);
+      finally
+        FFlushing_h := False;
+      end;
     end;
   end;
   if FDirty_resolution then
@@ -397,10 +441,15 @@ begin
     begin
       FField_resolution.Value := Fresolution;
       FBack_resolution.Value := Fresolution;
-      if (FField_resolution.ParentNode is TX3DNode) and (TX3DNode(FField_resolution.ParentNode).Scene <> nil) then
-        FField_resolution.EventOut.Send(FBack_resolution, TX3DNode(FField_resolution.ParentNode).Scene.NextEventTime)
-      else
-        FField_resolution.EventOut.Send(FBack_resolution, Time);
+      FFlushing_resolution := True;
+      try
+        if (FField_resolution.ParentNode is TX3DNode) and (TX3DNode(FField_resolution.ParentNode).Scene <> nil) then
+          FField_resolution.EventOut.Send(FBack_resolution, TX3DNode(FField_resolution.ParentNode).Scene.NextEventTime)
+        else
+          FField_resolution.EventOut.Send(FBack_resolution, Time);
+      finally
+        FFlushing_resolution := False;
+      end;
     end;
   end;
 end;

@@ -67,6 +67,7 @@ type
     FField_spine: TMFVec3f;
     FBack_spine: TMFVec3f;
     FDirty_spine: Boolean;
+    FFlushing_spine: Boolean;
     FMasterGain: Single;
     FTimers: TScript16Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -150,6 +151,7 @@ begin
   FField_spine := nil;
   FBack_spine := TMFVec3f.CreateUndefined(nil, False, 'spine');
   FDirty_spine := False;
+  FFlushing_spine := False;
   FField_spine := AField_spine;
   if AField_spine <> nil then
   begin
@@ -197,10 +199,15 @@ begin
         FField_spine.Items.Add(Fspine[_i]);
         FBack_spine.Items.Add(Fspine[_i]);
       end;
-      if (FField_spine.ParentNode is TX3DNode) and (TX3DNode(FField_spine.ParentNode).Scene <> nil) then
-        FField_spine.EventOut.Send(FBack_spine, TX3DNode(FField_spine.ParentNode).Scene.NextEventTime)
-      else
-        FField_spine.EventOut.Send(FBack_spine, Time);
+      FFlushing_spine := True;
+      try
+        if (FField_spine.ParentNode is TX3DNode) and (TX3DNode(FField_spine.ParentNode).Scene <> nil) then
+          FField_spine.EventOut.Send(FBack_spine, TX3DNode(FField_spine.ParentNode).Scene.NextEventTime)
+        else
+          FField_spine.EventOut.Send(FBack_spine, Time);
+      finally
+        FFlushing_spine := False;
+      end;
     end;
   end;
 end;
@@ -631,6 +638,7 @@ var
   endB: TVector3;
   tmpspine: TScript16Script_MFVec3Array;
 begin
+  if not (Value is TSFTime) then Exit;
   WriteLn((TSFTime(Value)).Value);
   endA := Vector3(Fspine[0].X * Random * 2, Fspine[0].Y * Random * 2, Fspine[0].Z * Random * 2);
   endB := Vector3(Fspine[1].X * Random * 2, Fspine[1].Y * Random * 2, Fspine[1].Z * Random * 2);

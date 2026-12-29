@@ -770,6 +770,7 @@ end;
 
 procedure TScript41Script.Set_color(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFColor) then Exit;
   if ((FmatNode) <> nil) then
   begin
     SendNodeVec3(FmatNode, 'baseColor', (TSFColor(Value)).Value, Time);
@@ -778,6 +779,7 @@ end;
 
 procedure TScript41Script.Set_roughness(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFFloat) then Exit;
   if ((FmatNode) <> nil) then
   begin
     SendNodeFloat(FmatNode, 'roughness', (TSFFloat(Value)).Value, Time);
@@ -1272,6 +1274,7 @@ end;
 
 procedure TScript60Script.Set_roughness(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFFloat) then Exit;
   if ((FmatNode) <> nil) then
   begin
     SendNodeFloat(FmatNode, 'roughness', (TSFFloat(Value)).Value, Time);

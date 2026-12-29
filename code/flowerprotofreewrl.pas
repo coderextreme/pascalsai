@@ -90,38 +90,47 @@ type
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     Fset_fraction: Single;
     FField_set_fraction: TSFFloat;
     FBack_set_fraction: TSFFloat;
     FDirty_set_fraction: Boolean;
+    FFlushing_set_fraction: Boolean;
     Fa: Single;
     FField_a: TSFFloat;
     FBack_a: TSFFloat;
     FDirty_a: Boolean;
+    FFlushing_a: Boolean;
     Fb: Single;
     FField_b: TSFFloat;
     FBack_b: TSFFloat;
     FDirty_b: Boolean;
+    FFlushing_b: Boolean;
     Fc: Single;
     FField_c: TSFFloat;
     FBack_c: TSFFloat;
     FDirty_c: Boolean;
+    FFlushing_c: Boolean;
     Fd: Single;
     FField_d: TSFFloat;
     FBack_d: TSFFloat;
     FDirty_d: Boolean;
+    FFlushing_d: Boolean;
     Ftdelta: Single;
     FField_tdelta: TSFFloat;
     FBack_tdelta: TSFFloat;
     FDirty_tdelta: Boolean;
+    FFlushing_tdelta: Boolean;
     Fpdelta: Single;
     FField_pdelta: TSFFloat;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FFlushing_pdelta: Boolean;
     FLastTime_set_fraction: TX3DTime;
     FMasterGain: Single;
     FTimers: TScript51Script_JsTimerArray;
@@ -238,38 +247,47 @@ begin
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   Fset_fraction := 0.0;
   FField_set_fraction := nil;
   FBack_set_fraction := TSFFloat.Create(nil, False, 'set_fraction', 0.0);
   FDirty_set_fraction := False;
+  FFlushing_set_fraction := False;
   Fa := 0.0;
   FField_a := nil;
   FBack_a := TSFFloat.Create(nil, False, 'a', 0.0);
   FDirty_a := False;
+  FFlushing_a := False;
   Fb := 0.0;
   FField_b := nil;
   FBack_b := TSFFloat.Create(nil, False, 'b', 0.0);
   FDirty_b := False;
+  FFlushing_b := False;
   Fc := 0.0;
   FField_c := nil;
   FBack_c := TSFFloat.Create(nil, False, 'c', 0.0);
   FDirty_c := False;
+  FFlushing_c := False;
   Fd := 0.0;
   FField_d := nil;
   FBack_d := TSFFloat.Create(nil, False, 'd', 0.0);
   FDirty_d := False;
+  FFlushing_d := False;
   Ftdelta := 0.0;
   FField_tdelta := nil;
   FBack_tdelta := TSFFloat.Create(nil, False, 'tdelta', 0.0);
   FDirty_tdelta := False;
+  FFlushing_tdelta := False;
   Fpdelta := 0.0;
   FField_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FFlushing_pdelta := False;
   FLastTime_set_fraction := TX3DTime.Oldest;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
@@ -337,10 +355,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -350,10 +373,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
   if FDirty_set_fraction then
@@ -363,10 +391,15 @@ begin
     begin
       FField_set_fraction.Value := Fset_fraction;
       FBack_set_fraction.Value := Fset_fraction;
-      if (FField_set_fraction.ParentNode is TX3DNode) and (TX3DNode(FField_set_fraction.ParentNode).Scene <> nil) then
-        FField_set_fraction.EventOut.Send(FBack_set_fraction, TX3DNode(FField_set_fraction.ParentNode).Scene.NextEventTime)
-      else
-        FField_set_fraction.EventOut.Send(FBack_set_fraction, Time);
+      FFlushing_set_fraction := True;
+      try
+        if (FField_set_fraction.ParentNode is TX3DNode) and (TX3DNode(FField_set_fraction.ParentNode).Scene <> nil) then
+          FField_set_fraction.EventOut.Send(FBack_set_fraction, TX3DNode(FField_set_fraction.ParentNode).Scene.NextEventTime)
+        else
+          FField_set_fraction.EventOut.Send(FBack_set_fraction, Time);
+      finally
+        FFlushing_set_fraction := False;
+      end;
     end;
   end;
   if FDirty_a then
@@ -376,10 +409,15 @@ begin
     begin
       FField_a.Value := Fa;
       FBack_a.Value := Fa;
-      if (FField_a.ParentNode is TX3DNode) and (TX3DNode(FField_a.ParentNode).Scene <> nil) then
-        FField_a.EventOut.Send(FBack_a, TX3DNode(FField_a.ParentNode).Scene.NextEventTime)
-      else
-        FField_a.EventOut.Send(FBack_a, Time);
+      FFlushing_a := True;
+      try
+        if (FField_a.ParentNode is TX3DNode) and (TX3DNode(FField_a.ParentNode).Scene <> nil) then
+          FField_a.EventOut.Send(FBack_a, TX3DNode(FField_a.ParentNode).Scene.NextEventTime)
+        else
+          FField_a.EventOut.Send(FBack_a, Time);
+      finally
+        FFlushing_a := False;
+      end;
     end;
   end;
   if FDirty_b then
@@ -389,10 +427,15 @@ begin
     begin
       FField_b.Value := Fb;
       FBack_b.Value := Fb;
-      if (FField_b.ParentNode is TX3DNode) and (TX3DNode(FField_b.ParentNode).Scene <> nil) then
-        FField_b.EventOut.Send(FBack_b, TX3DNode(FField_b.ParentNode).Scene.NextEventTime)
-      else
-        FField_b.EventOut.Send(FBack_b, Time);
+      FFlushing_b := True;
+      try
+        if (FField_b.ParentNode is TX3DNode) and (TX3DNode(FField_b.ParentNode).Scene <> nil) then
+          FField_b.EventOut.Send(FBack_b, TX3DNode(FField_b.ParentNode).Scene.NextEventTime)
+        else
+          FField_b.EventOut.Send(FBack_b, Time);
+      finally
+        FFlushing_b := False;
+      end;
     end;
   end;
   if FDirty_c then
@@ -402,10 +445,15 @@ begin
     begin
       FField_c.Value := Fc;
       FBack_c.Value := Fc;
-      if (FField_c.ParentNode is TX3DNode) and (TX3DNode(FField_c.ParentNode).Scene <> nil) then
-        FField_c.EventOut.Send(FBack_c, TX3DNode(FField_c.ParentNode).Scene.NextEventTime)
-      else
-        FField_c.EventOut.Send(FBack_c, Time);
+      FFlushing_c := True;
+      try
+        if (FField_c.ParentNode is TX3DNode) and (TX3DNode(FField_c.ParentNode).Scene <> nil) then
+          FField_c.EventOut.Send(FBack_c, TX3DNode(FField_c.ParentNode).Scene.NextEventTime)
+        else
+          FField_c.EventOut.Send(FBack_c, Time);
+      finally
+        FFlushing_c := False;
+      end;
     end;
   end;
   if FDirty_d then
@@ -415,10 +463,15 @@ begin
     begin
       FField_d.Value := Fd;
       FBack_d.Value := Fd;
-      if (FField_d.ParentNode is TX3DNode) and (TX3DNode(FField_d.ParentNode).Scene <> nil) then
-        FField_d.EventOut.Send(FBack_d, TX3DNode(FField_d.ParentNode).Scene.NextEventTime)
-      else
-        FField_d.EventOut.Send(FBack_d, Time);
+      FFlushing_d := True;
+      try
+        if (FField_d.ParentNode is TX3DNode) and (TX3DNode(FField_d.ParentNode).Scene <> nil) then
+          FField_d.EventOut.Send(FBack_d, TX3DNode(FField_d.ParentNode).Scene.NextEventTime)
+        else
+          FField_d.EventOut.Send(FBack_d, Time);
+      finally
+        FFlushing_d := False;
+      end;
     end;
   end;
   if FDirty_tdelta then
@@ -428,10 +481,15 @@ begin
     begin
       FField_tdelta.Value := Ftdelta;
       FBack_tdelta.Value := Ftdelta;
-      if (FField_tdelta.ParentNode is TX3DNode) and (TX3DNode(FField_tdelta.ParentNode).Scene <> nil) then
-        FField_tdelta.EventOut.Send(FBack_tdelta, TX3DNode(FField_tdelta.ParentNode).Scene.NextEventTime)
-      else
-        FField_tdelta.EventOut.Send(FBack_tdelta, Time);
+      FFlushing_tdelta := True;
+      try
+        if (FField_tdelta.ParentNode is TX3DNode) and (TX3DNode(FField_tdelta.ParentNode).Scene <> nil) then
+          FField_tdelta.EventOut.Send(FBack_tdelta, TX3DNode(FField_tdelta.ParentNode).Scene.NextEventTime)
+        else
+          FField_tdelta.EventOut.Send(FBack_tdelta, Time);
+      finally
+        FFlushing_tdelta := False;
+      end;
     end;
   end;
   if FDirty_pdelta then
@@ -441,10 +499,15 @@ begin
     begin
       FField_pdelta.Value := Fpdelta;
       FBack_pdelta.Value := Fpdelta;
-      if (FField_pdelta.ParentNode is TX3DNode) and (TX3DNode(FField_pdelta.ParentNode).Scene <> nil) then
-        FField_pdelta.EventOut.Send(FBack_pdelta, TX3DNode(FField_pdelta.ParentNode).Scene.NextEventTime)
-      else
-        FField_pdelta.EventOut.Send(FBack_pdelta, Time);
+      FFlushing_pdelta := True;
+      try
+        if (FField_pdelta.ParentNode is TX3DNode) and (TX3DNode(FField_pdelta.ParentNode).Scene <> nil) then
+          FField_pdelta.EventOut.Send(FBack_pdelta, TX3DNode(FField_pdelta.ParentNode).Scene.NextEventTime)
+        else
+          FField_pdelta.EventOut.Send(FBack_pdelta, Time);
+      finally
+        FFlushing_pdelta := False;
+      end;
     end;
   end;
 end;
@@ -890,6 +953,7 @@ procedure TScript51Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   j: Integer;
 begin
+  if FFlushing_set_fraction then Exit;
   if (Time.Seconds = FLastTime_set_fraction.Seconds) and (Time.PlusTicks = FLastTime_set_fraction.PlusTicks) then Exit;
   FLastTime_set_fraction := Time;
   Ftranslation := Vector3(Ftranslation.X + Fvelocity.X, Ftranslation.Y + Fvelocity.Y, Ftranslation.Z + Fvelocity.Z);

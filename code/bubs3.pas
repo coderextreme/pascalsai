@@ -66,18 +66,22 @@ type
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
     FDirty_scale: Boolean;
+    FFlushing_scale: Boolean;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     Fscalvel: TVector3;
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FFlushing_scalvel: Boolean;
     FMasterGain: Single;
     FTimers: TScript16Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -154,18 +158,22 @@ type
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
     FDirty_scale: Boolean;
+    FFlushing_scale: Boolean;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     Fscalvel: TVector3;
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FFlushing_scalvel: Boolean;
     FMasterGain: Single;
     FTimers: TScript31Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -242,18 +250,22 @@ type
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
     FDirty_scale: Boolean;
+    FFlushing_scale: Boolean;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     Fscalvel: TVector3;
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FFlushing_scalvel: Boolean;
     FMasterGain: Single;
     FTimers: TScript46Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -330,18 +342,22 @@ type
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
     FDirty_scale: Boolean;
+    FFlushing_scale: Boolean;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     Fscalvel: TVector3;
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FFlushing_scalvel: Boolean;
     FMasterGain: Single;
     FTimers: TScript61Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -462,18 +478,22 @@ begin
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
   FDirty_scale := False;
+  FFlushing_scale := False;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   Fscalvel := Vector3(0, 0, 0);
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FFlushing_scalvel := False;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -518,10 +538,15 @@ begin
     begin
       FField_scale.Value := Fscale;
       FBack_scale.Value := Fscale;
-      if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
-        FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
-      else
-        FField_scale.EventOut.Send(FBack_scale, Time);
+      FFlushing_scale := True;
+      try
+        if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
+          FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
+        else
+          FField_scale.EventOut.Send(FBack_scale, Time);
+      finally
+        FFlushing_scale := False;
+      end;
     end;
   end;
   if FDirty_translation then
@@ -531,10 +556,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -544,10 +574,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
   if FDirty_scalvel then
@@ -557,10 +592,15 @@ begin
     begin
       FField_scalvel.Value := Fscalvel;
       FBack_scalvel.Value := Fscalvel;
-      if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
-        FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
-      else
-        FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      FFlushing_scalvel := True;
+      try
+        if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
+          FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
+        else
+          FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      finally
+        FFlushing_scalvel := False;
+      end;
     end;
   end;
 end;
@@ -1059,18 +1099,22 @@ begin
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
   FDirty_scale := False;
+  FFlushing_scale := False;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   Fscalvel := Vector3(0, 0, 0);
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FFlushing_scalvel := False;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -1115,10 +1159,15 @@ begin
     begin
       FField_scale.Value := Fscale;
       FBack_scale.Value := Fscale;
-      if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
-        FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
-      else
-        FField_scale.EventOut.Send(FBack_scale, Time);
+      FFlushing_scale := True;
+      try
+        if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
+          FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
+        else
+          FField_scale.EventOut.Send(FBack_scale, Time);
+      finally
+        FFlushing_scale := False;
+      end;
     end;
   end;
   if FDirty_translation then
@@ -1128,10 +1177,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -1141,10 +1195,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
   if FDirty_scalvel then
@@ -1154,10 +1213,15 @@ begin
     begin
       FField_scalvel.Value := Fscalvel;
       FBack_scalvel.Value := Fscalvel;
-      if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
-        FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
-      else
-        FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      FFlushing_scalvel := True;
+      try
+        if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
+          FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
+        else
+          FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      finally
+        FFlushing_scalvel := False;
+      end;
     end;
   end;
 end;
@@ -1656,18 +1720,22 @@ begin
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
   FDirty_scale := False;
+  FFlushing_scale := False;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   Fscalvel := Vector3(0, 0, 0);
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FFlushing_scalvel := False;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -1712,10 +1780,15 @@ begin
     begin
       FField_scale.Value := Fscale;
       FBack_scale.Value := Fscale;
-      if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
-        FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
-      else
-        FField_scale.EventOut.Send(FBack_scale, Time);
+      FFlushing_scale := True;
+      try
+        if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
+          FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
+        else
+          FField_scale.EventOut.Send(FBack_scale, Time);
+      finally
+        FFlushing_scale := False;
+      end;
     end;
   end;
   if FDirty_translation then
@@ -1725,10 +1798,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -1738,10 +1816,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
   if FDirty_scalvel then
@@ -1751,10 +1834,15 @@ begin
     begin
       FField_scalvel.Value := Fscalvel;
       FBack_scalvel.Value := Fscalvel;
-      if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
-        FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
-      else
-        FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      FFlushing_scalvel := True;
+      try
+        if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
+          FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
+        else
+          FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      finally
+        FFlushing_scalvel := False;
+      end;
     end;
   end;
 end;
@@ -2253,18 +2341,22 @@ begin
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
   FDirty_scale := False;
+  FFlushing_scale := False;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   Fscalvel := Vector3(0, 0, 0);
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FFlushing_scalvel := False;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -2309,10 +2401,15 @@ begin
     begin
       FField_scale.Value := Fscale;
       FBack_scale.Value := Fscale;
-      if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
-        FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
-      else
-        FField_scale.EventOut.Send(FBack_scale, Time);
+      FFlushing_scale := True;
+      try
+        if (FField_scale.ParentNode is TX3DNode) and (TX3DNode(FField_scale.ParentNode).Scene <> nil) then
+          FField_scale.EventOut.Send(FBack_scale, TX3DNode(FField_scale.ParentNode).Scene.NextEventTime)
+        else
+          FField_scale.EventOut.Send(FBack_scale, Time);
+      finally
+        FFlushing_scale := False;
+      end;
     end;
   end;
   if FDirty_translation then
@@ -2322,10 +2419,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -2335,10 +2437,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
   if FDirty_scalvel then
@@ -2348,10 +2455,15 @@ begin
     begin
       FField_scalvel.Value := Fscalvel;
       FBack_scalvel.Value := Fscalvel;
-      if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
-        FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
-      else
-        FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      FFlushing_scalvel := True;
+      try
+        if (FField_scalvel.ParentNode is TX3DNode) and (TX3DNode(FField_scalvel.ParentNode).Scene <> nil) then
+          FField_scalvel.EventOut.Send(FBack_scalvel, TX3DNode(FField_scalvel.ParentNode).Scene.NextEventTime)
+        else
+          FField_scalvel.EventOut.Send(FBack_scalvel, Time);
+      finally
+        FFlushing_scalvel := False;
+      end;
     end;
   end;
 end;

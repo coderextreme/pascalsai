@@ -90,10 +90,12 @@ type
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
     FDirty_translation: Boolean;
+    FFlushing_translation: Boolean;
     Fvelocity: TVector3;
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FFlushing_velocity: Boolean;
     FMasterGain: Single;
     FTimers: TScript50Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -203,10 +205,12 @@ begin
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
   FDirty_translation := False;
+  FFlushing_translation := False;
   Fvelocity := Vector3(0, 0, 0);
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FFlushing_velocity := False;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_velocity := AField_velocity;
@@ -245,10 +249,15 @@ begin
     begin
       FField_translation.Value := Ftranslation;
       FBack_translation.Value := Ftranslation;
-      if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
-        FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
-      else
-        FField_translation.EventOut.Send(FBack_translation, Time);
+      FFlushing_translation := True;
+      try
+        if (FField_translation.ParentNode is TX3DNode) and (TX3DNode(FField_translation.ParentNode).Scene <> nil) then
+          FField_translation.EventOut.Send(FBack_translation, TX3DNode(FField_translation.ParentNode).Scene.NextEventTime)
+        else
+          FField_translation.EventOut.Send(FBack_translation, Time);
+      finally
+        FFlushing_translation := False;
+      end;
     end;
   end;
   if FDirty_velocity then
@@ -258,10 +267,15 @@ begin
     begin
       FField_velocity.Value := Fvelocity;
       FBack_velocity.Value := Fvelocity;
-      if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
-        FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
-      else
-        FField_velocity.EventOut.Send(FBack_velocity, Time);
+      FFlushing_velocity := True;
+      try
+        if (FField_velocity.ParentNode is TX3DNode) and (TX3DNode(FField_velocity.ParentNode).Scene <> nil) then
+          FField_velocity.EventOut.Send(FBack_velocity, TX3DNode(FField_velocity.ParentNode).Scene.NextEventTime)
+        else
+          FField_velocity.EventOut.Send(FBack_velocity, Time);
+      finally
+        FFlushing_velocity := False;
+      end;
     end;
   end;
 end;

@@ -166,10 +166,12 @@ type
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
     FDirty_enabled: Boolean;
+    FFlushing_enabled: Boolean;
     FdiffuseColor: TVector3;
     FField_diffuseColor: TSFColor;
     FBack_diffuseColor: TSFColor;
     FDirty_diffuseColor: Boolean;
+    FFlushing_diffuseColor: Boolean;
     FnewColor: TVector3;
     FEvent_newColor: TX3DEvent;
     FBack_newColor: TSFColor;
@@ -937,6 +939,7 @@ procedure TScript77Script.ColorInput(Value: TX3DField; const Time: TX3DTime);
 var
   _mf0: TScript77Script_MFVec3Array;
 begin
+  if not (Value is TSFColor) then Exit;
   SetLength(_mf0, 1);
   _mf0[0] := (TSFColor(Value)).Value;
   FcolorsOutput := _mf0;
@@ -956,10 +959,12 @@ begin
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
   FDirty_enabled := False;
+  FFlushing_enabled := False;
   FdiffuseColor := Vector3(0, 0, 0);
   FField_diffuseColor := nil;
   FBack_diffuseColor := TSFColor.Create(nil, False, 'diffuseColor', Vector3(0, 0, 0));
   FDirty_diffuseColor := False;
+  FFlushing_diffuseColor := False;
   FnewColor := Vector3(0, 0, 0);
   FEvent_newColor := nil;
   FBack_newColor := TSFColor.Create(nil, False, 'newColor', Vector3(0, 0, 0));
@@ -1012,10 +1017,15 @@ begin
     begin
       FField_enabled.Value := Fenabled;
       FBack_enabled.Value := Fenabled;
-      if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
-        FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
-      else
-        FField_enabled.EventOut.Send(FBack_enabled, Time);
+      FFlushing_enabled := True;
+      try
+        if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
+          FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
+        else
+          FField_enabled.EventOut.Send(FBack_enabled, Time);
+      finally
+        FFlushing_enabled := False;
+      end;
     end;
   end;
   if FDirty_diffuseColor then
@@ -1025,10 +1035,15 @@ begin
     begin
       FField_diffuseColor.Value := FdiffuseColor;
       FBack_diffuseColor.Value := FdiffuseColor;
-      if (FField_diffuseColor.ParentNode is TX3DNode) and (TX3DNode(FField_diffuseColor.ParentNode).Scene <> nil) then
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, TX3DNode(FField_diffuseColor.ParentNode).Scene.NextEventTime)
-      else
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, Time);
+      FFlushing_diffuseColor := True;
+      try
+        if (FField_diffuseColor.ParentNode is TX3DNode) and (TX3DNode(FField_diffuseColor.ParentNode).Scene <> nil) then
+          FField_diffuseColor.EventOut.Send(FBack_diffuseColor, TX3DNode(FField_diffuseColor.ParentNode).Scene.NextEventTime)
+        else
+          FField_diffuseColor.EventOut.Send(FBack_diffuseColor, Time);
+      finally
+        FFlushing_diffuseColor := False;
+      end;
     end;
   end;
   if FDirty_newColor then
@@ -1491,8 +1506,10 @@ end;
 
 procedure TScript121Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_enabled then Exit;
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
+  if not (Value is TSFBool) then Exit;
   Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);

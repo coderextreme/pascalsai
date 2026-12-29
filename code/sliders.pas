@@ -92,38 +92,47 @@ type
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
     FDirty_coordinates: Boolean;
+    FFlushing_coordinates: Boolean;
     FcoordIndexes: TScript60Script_MFInt32Array;
     FField_coordIndexes: TMFInt32;
     FBack_coordIndexes: TMFInt32;
     FDirty_coordIndexes: Boolean;
+    FFlushing_coordIndexes: Boolean;
     Fa: Single;
     FField_a: TSFFloat;
     FBack_a: TSFFloat;
     FDirty_a: Boolean;
+    FFlushing_a: Boolean;
     Fb: Single;
     FField_b: TSFFloat;
     FBack_b: TSFFloat;
     FDirty_b: Boolean;
+    FFlushing_b: Boolean;
     Fc: Single;
     FField_c: TSFFloat;
     FBack_c: TSFFloat;
     FDirty_c: Boolean;
+    FFlushing_c: Boolean;
     Fd: Single;
     FField_d: TSFFloat;
     FBack_d: TSFFloat;
     FDirty_d: Boolean;
+    FFlushing_d: Boolean;
     Fpdelta: Single;
     FField_pdelta: TSFFloat;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FFlushing_pdelta: Boolean;
     Ftdelta: Single;
     FField_tdelta: TSFFloat;
     FBack_tdelta: TSFFloat;
     FDirty_tdelta: Boolean;
+    FFlushing_tdelta: Boolean;
     Fresolution: Int32;
     FField_resolution: TSFInt32;
     FBack_resolution: TSFInt32;
     FDirty_resolution: Boolean;
+    FFlushing_resolution: Boolean;
     FLastTime_set_a: TX3DTime;
     FLastTime_set_b: TX3DTime;
     FLastTime_set_c: TX3DTime;
@@ -222,22 +231,27 @@ type
     FField_protoScale: TSFFloat;
     FBack_protoScale: TSFFloat;
     FDirty_protoScale: Boolean;
+    FFlushing_protoScale: Boolean;
     FprotoParameterName: String;
     FField_protoParameterName: TSFString;
     FBack_protoParameterName: TSFString;
     FDirty_protoParameterName: Boolean;
+    FFlushing_protoParameterName: Boolean;
     FprotoScript: TX3DNode;
     FField_protoScript: TSFNode;
     FBack_protoScript: TSFNode;
     FDirty_protoScript: Boolean;
+    FFlushing_protoScript: Boolean;
     FprotoValue: Single;
     FField_protoValue: TSFFloat;
     FBack_protoValue: TSFFloat;
     FDirty_protoValue: Boolean;
+    FFlushing_protoValue: Boolean;
     FprotoText: TScript107Script_MFStringArray;
     FField_protoText: TMFString;
     FBack_protoText: TMFString;
     FDirty_protoText: Boolean;
+    FFlushing_protoText: Boolean;
     FLastTime_set_protoScale: TX3DTime;
     FLastTime_set_protoParameterName: TX3DTime;
     FLastTime_set_protoScript: TX3DTime;
@@ -291,8 +305,10 @@ type
     procedure Set_protoScript(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_protoScript(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
     procedure Set_protoValue(Value: TX3DField; const Time: TX3DTime);
+    procedure Set_protoValue_Value(const value: Single; const Time: TX3DTime);
     procedure OnNotif_set_protoValue(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
     procedure Set_protoText(Value: TX3DField; const Time: TX3DTime);
+    procedure Set_protoText_Value(const value: TScript107Script_MFStringArray; const Time: TX3DTime);
     procedure OnNotif_set_protoText(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
     procedure NewTranslation(Value: TX3DField; const Time: TX3DTime);
   end;
@@ -382,8 +398,8 @@ var
   FieldVal93: TSFNode;
   Group95: TGroupNode;
   Transform96: TTransformNode;
-  Transform97: TTransformNode;
-  PlaneSensor98: TPlaneSensorNode;
+  PlaneSensor97: TPlaneSensorNode;
+  Transform98: TTransformNode;
   Transform99: TTransformNode;
   TouchSensor100: TTouchSensorNode;
   Transform101: TTransformNode;
@@ -429,38 +445,47 @@ begin
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
   FDirty_coordinates := False;
+  FFlushing_coordinates := False;
   FcoordIndexes := nil;
   FField_coordIndexes := nil;
   FBack_coordIndexes := TMFInt32.CreateUndefined(nil, False, 'coordIndexes');
   FDirty_coordIndexes := False;
+  FFlushing_coordIndexes := False;
   Fa := 0.0;
   FField_a := nil;
   FBack_a := TSFFloat.Create(nil, False, 'a', 0.0);
   FDirty_a := False;
+  FFlushing_a := False;
   Fb := 0.0;
   FField_b := nil;
   FBack_b := TSFFloat.Create(nil, False, 'b', 0.0);
   FDirty_b := False;
+  FFlushing_b := False;
   Fc := 0.0;
   FField_c := nil;
   FBack_c := TSFFloat.Create(nil, False, 'c', 0.0);
   FDirty_c := False;
+  FFlushing_c := False;
   Fd := 0.0;
   FField_d := nil;
   FBack_d := TSFFloat.Create(nil, False, 'd', 0.0);
   FDirty_d := False;
+  FFlushing_d := False;
   Fpdelta := 0.0;
   FField_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FFlushing_pdelta := False;
   Ftdelta := 0.0;
   FField_tdelta := nil;
   FBack_tdelta := TSFFloat.Create(nil, False, 'tdelta', 0.0);
   FDirty_tdelta := False;
+  FFlushing_tdelta := False;
   Fresolution := 0;
   FField_resolution := nil;
   FBack_resolution := TSFInt32.Create(nil, False, 'resolution', 0);
   FDirty_resolution := False;
+  FFlushing_resolution := False;
   FLastTime_set_a := TX3DTime.Oldest;
   FLastTime_set_b := TX3DTime.Oldest;
   FLastTime_set_c := TX3DTime.Oldest;
@@ -593,10 +618,15 @@ begin
         FField_coordinates.Items.Add(Fcoordinates[_i]);
         FBack_coordinates.Items.Add(Fcoordinates[_i]);
       end;
-      if (FField_coordinates.ParentNode is TX3DNode) and (TX3DNode(FField_coordinates.ParentNode).Scene <> nil) then
-        FField_coordinates.EventOut.Send(FBack_coordinates, TX3DNode(FField_coordinates.ParentNode).Scene.NextEventTime)
-      else
-        FField_coordinates.EventOut.Send(FBack_coordinates, Time);
+      FFlushing_coordinates := True;
+      try
+        if (FField_coordinates.ParentNode is TX3DNode) and (TX3DNode(FField_coordinates.ParentNode).Scene <> nil) then
+          FField_coordinates.EventOut.Send(FBack_coordinates, TX3DNode(FField_coordinates.ParentNode).Scene.NextEventTime)
+        else
+          FField_coordinates.EventOut.Send(FBack_coordinates, Time);
+      finally
+        FFlushing_coordinates := False;
+      end;
     end;
   end;
   if FDirty_coordIndexes then
@@ -611,10 +641,15 @@ begin
         FField_coordIndexes.Items.Add(FcoordIndexes[_i]);
         FBack_coordIndexes.Items.Add(FcoordIndexes[_i]);
       end;
-      if (FField_coordIndexes.ParentNode is TX3DNode) and (TX3DNode(FField_coordIndexes.ParentNode).Scene <> nil) then
-        FField_coordIndexes.EventOut.Send(FBack_coordIndexes, TX3DNode(FField_coordIndexes.ParentNode).Scene.NextEventTime)
-      else
-        FField_coordIndexes.EventOut.Send(FBack_coordIndexes, Time);
+      FFlushing_coordIndexes := True;
+      try
+        if (FField_coordIndexes.ParentNode is TX3DNode) and (TX3DNode(FField_coordIndexes.ParentNode).Scene <> nil) then
+          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, TX3DNode(FField_coordIndexes.ParentNode).Scene.NextEventTime)
+        else
+          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, Time);
+      finally
+        FFlushing_coordIndexes := False;
+      end;
     end;
   end;
   if FDirty_a then
@@ -624,10 +659,15 @@ begin
     begin
       FField_a.Value := Fa;
       FBack_a.Value := Fa;
-      if (FField_a.ParentNode is TX3DNode) and (TX3DNode(FField_a.ParentNode).Scene <> nil) then
-        FField_a.EventOut.Send(FBack_a, TX3DNode(FField_a.ParentNode).Scene.NextEventTime)
-      else
-        FField_a.EventOut.Send(FBack_a, Time);
+      FFlushing_a := True;
+      try
+        if (FField_a.ParentNode is TX3DNode) and (TX3DNode(FField_a.ParentNode).Scene <> nil) then
+          FField_a.EventOut.Send(FBack_a, TX3DNode(FField_a.ParentNode).Scene.NextEventTime)
+        else
+          FField_a.EventOut.Send(FBack_a, Time);
+      finally
+        FFlushing_a := False;
+      end;
     end;
   end;
   if FDirty_b then
@@ -637,10 +677,15 @@ begin
     begin
       FField_b.Value := Fb;
       FBack_b.Value := Fb;
-      if (FField_b.ParentNode is TX3DNode) and (TX3DNode(FField_b.ParentNode).Scene <> nil) then
-        FField_b.EventOut.Send(FBack_b, TX3DNode(FField_b.ParentNode).Scene.NextEventTime)
-      else
-        FField_b.EventOut.Send(FBack_b, Time);
+      FFlushing_b := True;
+      try
+        if (FField_b.ParentNode is TX3DNode) and (TX3DNode(FField_b.ParentNode).Scene <> nil) then
+          FField_b.EventOut.Send(FBack_b, TX3DNode(FField_b.ParentNode).Scene.NextEventTime)
+        else
+          FField_b.EventOut.Send(FBack_b, Time);
+      finally
+        FFlushing_b := False;
+      end;
     end;
   end;
   if FDirty_c then
@@ -650,10 +695,15 @@ begin
     begin
       FField_c.Value := Fc;
       FBack_c.Value := Fc;
-      if (FField_c.ParentNode is TX3DNode) and (TX3DNode(FField_c.ParentNode).Scene <> nil) then
-        FField_c.EventOut.Send(FBack_c, TX3DNode(FField_c.ParentNode).Scene.NextEventTime)
-      else
-        FField_c.EventOut.Send(FBack_c, Time);
+      FFlushing_c := True;
+      try
+        if (FField_c.ParentNode is TX3DNode) and (TX3DNode(FField_c.ParentNode).Scene <> nil) then
+          FField_c.EventOut.Send(FBack_c, TX3DNode(FField_c.ParentNode).Scene.NextEventTime)
+        else
+          FField_c.EventOut.Send(FBack_c, Time);
+      finally
+        FFlushing_c := False;
+      end;
     end;
   end;
   if FDirty_d then
@@ -663,10 +713,15 @@ begin
     begin
       FField_d.Value := Fd;
       FBack_d.Value := Fd;
-      if (FField_d.ParentNode is TX3DNode) and (TX3DNode(FField_d.ParentNode).Scene <> nil) then
-        FField_d.EventOut.Send(FBack_d, TX3DNode(FField_d.ParentNode).Scene.NextEventTime)
-      else
-        FField_d.EventOut.Send(FBack_d, Time);
+      FFlushing_d := True;
+      try
+        if (FField_d.ParentNode is TX3DNode) and (TX3DNode(FField_d.ParentNode).Scene <> nil) then
+          FField_d.EventOut.Send(FBack_d, TX3DNode(FField_d.ParentNode).Scene.NextEventTime)
+        else
+          FField_d.EventOut.Send(FBack_d, Time);
+      finally
+        FFlushing_d := False;
+      end;
     end;
   end;
   if FDirty_pdelta then
@@ -676,10 +731,15 @@ begin
     begin
       FField_pdelta.Value := Fpdelta;
       FBack_pdelta.Value := Fpdelta;
-      if (FField_pdelta.ParentNode is TX3DNode) and (TX3DNode(FField_pdelta.ParentNode).Scene <> nil) then
-        FField_pdelta.EventOut.Send(FBack_pdelta, TX3DNode(FField_pdelta.ParentNode).Scene.NextEventTime)
-      else
-        FField_pdelta.EventOut.Send(FBack_pdelta, Time);
+      FFlushing_pdelta := True;
+      try
+        if (FField_pdelta.ParentNode is TX3DNode) and (TX3DNode(FField_pdelta.ParentNode).Scene <> nil) then
+          FField_pdelta.EventOut.Send(FBack_pdelta, TX3DNode(FField_pdelta.ParentNode).Scene.NextEventTime)
+        else
+          FField_pdelta.EventOut.Send(FBack_pdelta, Time);
+      finally
+        FFlushing_pdelta := False;
+      end;
     end;
   end;
   if FDirty_tdelta then
@@ -689,10 +749,15 @@ begin
     begin
       FField_tdelta.Value := Ftdelta;
       FBack_tdelta.Value := Ftdelta;
-      if (FField_tdelta.ParentNode is TX3DNode) and (TX3DNode(FField_tdelta.ParentNode).Scene <> nil) then
-        FField_tdelta.EventOut.Send(FBack_tdelta, TX3DNode(FField_tdelta.ParentNode).Scene.NextEventTime)
-      else
-        FField_tdelta.EventOut.Send(FBack_tdelta, Time);
+      FFlushing_tdelta := True;
+      try
+        if (FField_tdelta.ParentNode is TX3DNode) and (TX3DNode(FField_tdelta.ParentNode).Scene <> nil) then
+          FField_tdelta.EventOut.Send(FBack_tdelta, TX3DNode(FField_tdelta.ParentNode).Scene.NextEventTime)
+        else
+          FField_tdelta.EventOut.Send(FBack_tdelta, Time);
+      finally
+        FFlushing_tdelta := False;
+      end;
     end;
   end;
   if FDirty_resolution then
@@ -702,10 +767,15 @@ begin
     begin
       FField_resolution.Value := Fresolution;
       FBack_resolution.Value := Fresolution;
-      if (FField_resolution.ParentNode is TX3DNode) and (TX3DNode(FField_resolution.ParentNode).Scene <> nil) then
-        FField_resolution.EventOut.Send(FBack_resolution, TX3DNode(FField_resolution.ParentNode).Scene.NextEventTime)
-      else
-        FField_resolution.EventOut.Send(FBack_resolution, Time);
+      FFlushing_resolution := True;
+      try
+        if (FField_resolution.ParentNode is TX3DNode) and (TX3DNode(FField_resolution.ParentNode).Scene <> nil) then
+          FField_resolution.EventOut.Send(FBack_resolution, TX3DNode(FField_resolution.ParentNode).Scene.NextEventTime)
+        else
+          FField_resolution.EventOut.Send(FBack_resolution, Time);
+      finally
+        FFlushing_resolution := False;
+      end;
     end;
   end;
 end;
@@ -1189,8 +1259,10 @@ end;
 
 procedure TScript60Script.Set_a(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_a then Exit;
   if (Time.Seconds = FLastTime_set_a.Seconds) and (Time.PlusTicks = FLastTime_set_a.PlusTicks) then Exit;
   FLastTime_set_a := Time;
+  if not (Value is TSFFloat) then Exit;
   Fa := (TSFFloat(Value)).Value;
   FDirty_a := True;
   GenerateCoordinates(Time);
@@ -1204,8 +1276,10 @@ end;
 
 procedure TScript60Script.Set_b(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_b then Exit;
   if (Time.Seconds = FLastTime_set_b.Seconds) and (Time.PlusTicks = FLastTime_set_b.PlusTicks) then Exit;
   FLastTime_set_b := Time;
+  if not (Value is TSFFloat) then Exit;
   Fb := (TSFFloat(Value)).Value;
   FDirty_b := True;
   GenerateCoordinates(Time);
@@ -1219,8 +1293,10 @@ end;
 
 procedure TScript60Script.Set_c(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_c then Exit;
   if (Time.Seconds = FLastTime_set_c.Seconds) and (Time.PlusTicks = FLastTime_set_c.PlusTicks) then Exit;
   FLastTime_set_c := Time;
+  if not (Value is TSFFloat) then Exit;
   Fc := (TSFFloat(Value)).Value;
   FDirty_c := True;
   GenerateCoordinates(Time);
@@ -1234,8 +1310,10 @@ end;
 
 procedure TScript60Script.Set_d(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_d then Exit;
   if (Time.Seconds = FLastTime_set_d.Seconds) and (Time.PlusTicks = FLastTime_set_d.PlusTicks) then Exit;
   FLastTime_set_d := Time;
+  if not (Value is TSFFloat) then Exit;
   Fd := (TSFFloat(Value)).Value;
   FDirty_d := True;
   GenerateCoordinates(Time);
@@ -1249,8 +1327,10 @@ end;
 
 procedure TScript60Script.Set_pdelta(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_pdelta then Exit;
   if (Time.Seconds = FLastTime_set_pdelta.Seconds) and (Time.PlusTicks = FLastTime_set_pdelta.PlusTicks) then Exit;
   FLastTime_set_pdelta := Time;
+  if not (Value is TSFFloat) then Exit;
   Fpdelta := (TSFFloat(Value)).Value;
   FDirty_pdelta := True;
   GenerateCoordinates(Time);
@@ -1264,8 +1344,10 @@ end;
 
 procedure TScript60Script.Set_tdelta(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_tdelta then Exit;
   if (Time.Seconds = FLastTime_set_tdelta.Seconds) and (Time.PlusTicks = FLastTime_set_tdelta.PlusTicks) then Exit;
   FLastTime_set_tdelta := Time;
+  if not (Value is TSFFloat) then Exit;
   Ftdelta := (TSFFloat(Value)).Value;
   FDirty_tdelta := True;
   GenerateCoordinates(Time);
@@ -1279,8 +1361,10 @@ end;
 
 procedure TScript60Script.Resolution(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_resolution then Exit;
   if (Time.Seconds = FLastTime_resolution.Seconds) and (Time.PlusTicks = FLastTime_resolution.PlusTicks) then Exit;
   FLastTime_resolution := Time;
+  if not (Value is TSFInt32) then Exit;
   Fresolution := (TSFInt32(Value)).Value;
   FDirty_resolution := True;
   Initialize(nil, Time);
@@ -1330,22 +1414,27 @@ begin
   FField_protoScale := nil;
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
   FDirty_protoScale := False;
+  FFlushing_protoScale := False;
   FprotoParameterName := '';
   FField_protoParameterName := nil;
   FBack_protoParameterName := TSFString.Create(nil, False, 'protoParameterName', '');
   FDirty_protoParameterName := False;
+  FFlushing_protoParameterName := False;
   FprotoScript := nil;
   FField_protoScript := nil;
   FBack_protoScript := TSFNode.CreateUndefined(nil, False, 'protoScript');
   FDirty_protoScript := False;
+  FFlushing_protoScript := False;
   FprotoValue := 0.0;
   FField_protoValue := nil;
   FBack_protoValue := TSFFloat.Create(nil, False, 'protoValue', 0.0);
   FDirty_protoValue := False;
+  FFlushing_protoValue := False;
   FprotoText := nil;
   FField_protoText := nil;
   FBack_protoText := TMFString.CreateUndefined(nil, False, 'protoText');
   FDirty_protoText := False;
+  FFlushing_protoText := False;
   FLastTime_set_protoScale := TX3DTime.Oldest;
   FLastTime_set_protoParameterName := TX3DTime.Oldest;
   FLastTime_set_protoScript := TX3DTime.Oldest;
@@ -1440,10 +1529,15 @@ begin
     begin
       FField_protoScale.Value := FprotoScale;
       FBack_protoScale.Value := FprotoScale;
-      if (FField_protoScale.ParentNode is TX3DNode) and (TX3DNode(FField_protoScale.ParentNode).Scene <> nil) then
-        FField_protoScale.EventOut.Send(FBack_protoScale, TX3DNode(FField_protoScale.ParentNode).Scene.NextEventTime)
-      else
-        FField_protoScale.EventOut.Send(FBack_protoScale, Time);
+      FFlushing_protoScale := True;
+      try
+        if (FField_protoScale.ParentNode is TX3DNode) and (TX3DNode(FField_protoScale.ParentNode).Scene <> nil) then
+          FField_protoScale.EventOut.Send(FBack_protoScale, TX3DNode(FField_protoScale.ParentNode).Scene.NextEventTime)
+        else
+          FField_protoScale.EventOut.Send(FBack_protoScale, Time);
+      finally
+        FFlushing_protoScale := False;
+      end;
     end;
   end;
   if FDirty_protoParameterName then
@@ -1453,10 +1547,15 @@ begin
     begin
       FField_protoParameterName.Value := FprotoParameterName;
       FBack_protoParameterName.Value := FprotoParameterName;
-      if (FField_protoParameterName.ParentNode is TX3DNode) and (TX3DNode(FField_protoParameterName.ParentNode).Scene <> nil) then
-        FField_protoParameterName.EventOut.Send(FBack_protoParameterName, TX3DNode(FField_protoParameterName.ParentNode).Scene.NextEventTime)
-      else
-        FField_protoParameterName.EventOut.Send(FBack_protoParameterName, Time);
+      FFlushing_protoParameterName := True;
+      try
+        if (FField_protoParameterName.ParentNode is TX3DNode) and (TX3DNode(FField_protoParameterName.ParentNode).Scene <> nil) then
+          FField_protoParameterName.EventOut.Send(FBack_protoParameterName, TX3DNode(FField_protoParameterName.ParentNode).Scene.NextEventTime)
+        else
+          FField_protoParameterName.EventOut.Send(FBack_protoParameterName, Time);
+      finally
+        FFlushing_protoParameterName := False;
+      end;
     end;
   end;
   if FDirty_protoScript then
@@ -1466,10 +1565,15 @@ begin
     begin
       FField_protoScript.Value := FprotoScript;
       FBack_protoScript.Value := FprotoScript;
-      if (FField_protoScript.ParentNode is TX3DNode) and (TX3DNode(FField_protoScript.ParentNode).Scene <> nil) then
-        FField_protoScript.EventOut.Send(FBack_protoScript, TX3DNode(FField_protoScript.ParentNode).Scene.NextEventTime)
-      else
-        FField_protoScript.EventOut.Send(FBack_protoScript, Time);
+      FFlushing_protoScript := True;
+      try
+        if (FField_protoScript.ParentNode is TX3DNode) and (TX3DNode(FField_protoScript.ParentNode).Scene <> nil) then
+          FField_protoScript.EventOut.Send(FBack_protoScript, TX3DNode(FField_protoScript.ParentNode).Scene.NextEventTime)
+        else
+          FField_protoScript.EventOut.Send(FBack_protoScript, Time);
+      finally
+        FFlushing_protoScript := False;
+      end;
     end;
   end;
   if FDirty_protoValue then
@@ -1479,10 +1583,15 @@ begin
     begin
       FField_protoValue.Value := FprotoValue;
       FBack_protoValue.Value := FprotoValue;
-      if (FField_protoValue.ParentNode is TX3DNode) and (TX3DNode(FField_protoValue.ParentNode).Scene <> nil) then
-        FField_protoValue.EventOut.Send(FBack_protoValue, TX3DNode(FField_protoValue.ParentNode).Scene.NextEventTime)
-      else
-        FField_protoValue.EventOut.Send(FBack_protoValue, Time);
+      FFlushing_protoValue := True;
+      try
+        if (FField_protoValue.ParentNode is TX3DNode) and (TX3DNode(FField_protoValue.ParentNode).Scene <> nil) then
+          FField_protoValue.EventOut.Send(FBack_protoValue, TX3DNode(FField_protoValue.ParentNode).Scene.NextEventTime)
+        else
+          FField_protoValue.EventOut.Send(FBack_protoValue, Time);
+      finally
+        FFlushing_protoValue := False;
+      end;
     end;
   end;
   if FDirty_protoText then
@@ -1497,10 +1606,15 @@ begin
         FField_protoText.Items.Add(FprotoText[_i]);
         FBack_protoText.Items.Add(FprotoText[_i]);
       end;
-      if (FField_protoText.ParentNode is TX3DNode) and (TX3DNode(FField_protoText.ParentNode).Scene <> nil) then
-        FField_protoText.EventOut.Send(FBack_protoText, TX3DNode(FField_protoText.ParentNode).Scene.NextEventTime)
-      else
-        FField_protoText.EventOut.Send(FBack_protoText, Time);
+      FFlushing_protoText := True;
+      try
+        if (FField_protoText.ParentNode is TX3DNode) and (TX3DNode(FField_protoText.ParentNode).Scene <> nil) then
+          FField_protoText.EventOut.Send(FBack_protoText, TX3DNode(FField_protoText.ParentNode).Scene.NextEventTime)
+        else
+          FField_protoText.EventOut.Send(FBack_protoText, Time);
+      finally
+        FFlushing_protoText := False;
+      end;
     end;
   end;
 end;
@@ -1986,8 +2100,10 @@ end;
 
 procedure TScript107Script.Set_protoScale(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_protoScale then Exit;
   if (Time.Seconds = FLastTime_set_protoScale.Seconds) and (Time.PlusTicks = FLastTime_set_protoScale.PlusTicks) then Exit;
   FLastTime_set_protoScale := Time;
+  if not (Value is TSFFloat) then Exit;
   FprotoScale := (TSFFloat(Value)).Value;
   FDirty_protoScale := True;
   FlushOutputs(Time);
@@ -2000,8 +2116,10 @@ end;
 
 procedure TScript107Script.Set_protoParameterName(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_protoParameterName then Exit;
   if (Time.Seconds = FLastTime_set_protoParameterName.Seconds) and (Time.PlusTicks = FLastTime_set_protoParameterName.PlusTicks) then Exit;
   FLastTime_set_protoParameterName := Time;
+  if not (Value is TSFString) then Exit;
   FprotoParameterName := (TSFString(Value)).Value;
   FDirty_protoParameterName := True;
   FlushOutputs(Time);
@@ -2014,8 +2132,10 @@ end;
 
 procedure TScript107Script.Set_protoScript(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_protoScript then Exit;
   if (Time.Seconds = FLastTime_set_protoScript.Seconds) and (Time.PlusTicks = FLastTime_set_protoScript.PlusTicks) then Exit;
   FLastTime_set_protoScript := Time;
+  if not (Value is TSFNode) then Exit;
   FprotoScript := (TSFNode(Value)).Value;
   FDirty_protoScript := True;
   FlushOutputs(Time);
@@ -2026,13 +2146,20 @@ begin
   Set_protoValue(Value, Time);
 end;
 
-procedure TScript107Script.Set_protoValue(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_protoValue_Value(const value: Single; const Time: TX3DTime);
 begin
-  if (Time.Seconds = FLastTime_set_protoValue.Seconds) and (Time.PlusTicks = FLastTime_set_protoValue.PlusTicks) then Exit;
-  FLastTime_set_protoValue := Time;
-  FprotoValue := (TSFFloat(Value)).Value;
+  FprotoValue := value;
   FDirty_protoValue := True;
   FlushOutputs(Time);
+end;
+
+procedure TScript107Script.Set_protoValue(Value: TX3DField; const Time: TX3DTime);
+begin
+  if FFlushing_protoValue then Exit;
+  if (Time.Seconds = FLastTime_set_protoValue.Seconds) and (Time.PlusTicks = FLastTime_set_protoValue.PlusTicks) then Exit;
+  FLastTime_set_protoValue := Time;
+  if not (Value is TSFFloat) then Exit;
+  Set_protoValue_Value(TSFFloat(Value).Value, Time);
 end;
 
 procedure TScript107Script.OnNotif_set_protoText(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -2040,26 +2167,30 @@ begin
   Set_protoText(Value, Time);
 end;
 
-procedure TScript107Script.Set_protoText(Value: TX3DField; const Time: TX3DTime);
-var
-  _arg_value: TScript107Script_MFStringArray;
+procedure TScript107Script.Set_protoText_Value(const value: TScript107Script_MFStringArray; const Time: TX3DTime);
 begin
-  if (Time.Seconds = FLastTime_set_protoText.Seconds) and (Time.PlusTicks = FLastTime_set_protoText.PlusTicks) then Exit;
-  FLastTime_set_protoText := Time;
-  _arg_value := FieldToMFString(Value);
-  FprotoText := _arg_value;
+  FprotoText := value;
   FDirty_protoText := True;
   FlushOutputs(Time);
+end;
+
+procedure TScript107Script.Set_protoText(Value: TX3DField; const Time: TX3DTime);
+begin
+  if FFlushing_protoText then Exit;
+  if (Time.Seconds = FLastTime_set_protoText.Seconds) and (Time.PlusTicks = FLastTime_set_protoText.PlusTicks) then Exit;
+  FLastTime_set_protoText := Time;
+  Set_protoText_Value(FieldToMFString(Value), Time);
 end;
 
 procedure TScript107Script.NewTranslation(Value: TX3DField; const Time: TX3DTime);
 var
   _mf0: TScript107Script_MFStringArray;
 begin
-  Set_protoValue(nil, Time);
+  if not (Value is TSFVec3f) then Exit;
+  Set_protoValue_Value(((TSFVec3f(Value)).Value.X + 2.0) / 4.0 * FprotoScale, Time);
   SetLength(_mf0, 1);
   _mf0[0] := FprotoParameterName + '=' + JsToFixed(FprotoValue, 2);
-  Set_protoText(nil, Time);
+  Set_protoText_Value(_mf0, Time);
   SendNodeFloat(FprotoScript, FprotoParameterName, FprotoValue, Time);
   FlushOutputs(Time);
 end;
@@ -2414,21 +2545,23 @@ Transform96 := TTransformNode.Create;
 Transform96.X3DName := 'protoSlider';
 Transform96.Translation := Vector3(0, 0.7, 0);
 Transform96.FieldOrEvent('translation', True).IsClauseNamesAdd('sliderTranslation');
-Transform97 := TTransformNode.Create;
-Transform97.X3DName := 'protoTransform';
-Transform97.Translation := Vector3(0, 0, 0.1);
-PlaneSensor98 := TPlaneSensorNode.Create;
-PlaneSensor98.X3DName := 'protoSensor';
-PlaneSensor98.Description := 'Grab with mouse to adjust slider';
-PlaneSensor98.MaxPosition := Vector2(1, 0);
-Transform97.FdChildren.Add(PlaneSensor98);
+PlaneSensor97 := TPlaneSensorNode.Create;
+PlaneSensor97.X3DName := 'protoSensor';
+PlaneSensor97.Description := 'Grab with mouse to adjust slider';
+PlaneSensor97.MinPosition := Vector2(-2, 0);
+PlaneSensor97.MaxPosition := Vector2(2, 0);
+PlaneSensor97.Offset := Vector3(0, 0, 0.1);
+Transform96.FdChildren.Add(PlaneSensor97);
+Transform98 := TTransformNode.Create;
+Transform98.X3DName := 'protoTransform';
+Transform98.Translation := Vector3(0, 0, 0.1);
 Transform99 := TTransformNode.Create;
 Transform99.Translation := Vector3(0, 0, 0);
 TouchSensor100 := TTouchSensorNode.Create;
 TouchSensor100.Description := 'Maybe start dragging this?';
 TouchSensor100.X3DName := 'protoTS';
 Transform99.FdChildren.Add(TouchSensor100);
-Transform97.FdChildren.Add(Transform99);
+Transform98.FdChildren.Add(Transform99);
 Transform101 := TTransformNode.Create;
 Shape102 := TShapeNode.Create;
 Text103 := TTextNode.Create;
@@ -2442,15 +2575,15 @@ Text103.FontStyle := FontStyle104;
 Shape102.Geometry := Text103;
 Appearance105 := TAppearanceNode.Create;
 Material106 := TMaterialNode.Create;
-Appearance105.Material := Material106;
-Shape102.Appearance := Appearance105;
 end;
 
 procedure InitslidersPart7;
 begin
+Appearance105.Material := Material106;
+Shape102.Appearance := Appearance105;
 Transform101.FdChildren.Add(Shape102);
-Transform97.FdChildren.Add(Transform101);
-Transform96.FdChildren.Add(Transform97);
+Transform98.FdChildren.Add(Transform101);
+Transform96.FdChildren.Add(Transform98);
 Group95.FdChildren.Add(Transform96);
 Script107 := TScriptNode.Create;
 Script107.X3DName := 'protoValueTransformerScript';
@@ -2483,9 +2616,9 @@ Script107.SetUrl(['compiled:' + LineEnding +
   'newTranslation=Script107_newTranslation']);
 Group95.FdChildren.Add(Script107);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-SafeAddRoute(Group95, PlaneSensor98.AnyEvent('translation_changed', False), Transform97.AnyEvent('set_translation', False));
+SafeAddRoute(Group95, PlaneSensor97.AnyEvent('translation_changed', False), Transform98.AnyEvent('set_translation', False));
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-SafeAddRoute(Group95, PlaneSensor98.AnyEvent('translation_changed', False), FieldVal110);
+SafeAddRoute(Group95, PlaneSensor97.AnyEvent('translation_changed', False), FieldVal110);
 { ROUTE protoValueTransformerScript.protoText TO protoText.string }
 SafeAddRoute(Group95, FieldVal113.EventOut, Text103.FdString.EventIn);
 ProtoDeclare87.Node.FdChildren.Add(Group95);
@@ -2497,6 +2630,10 @@ if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('textString') <> nil) t
 if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterScale') <> nil) then (ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
 if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterName') <> nil) then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
 if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('orbScript') <> nil) then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
+end;
+
+procedure InitslidersPart8;
+begin
 ProtoInstance117Inst := nil;
 if ProtoInstance117 <> nil then
   try
@@ -2510,10 +2647,6 @@ if ProtoInstance117 <> nil then
     end;
   end;
 if ProtoInstance117Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
-end;
-
-procedure InitslidersPart8;
-begin
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance124.X3DName := 'bPI';
 if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('sliderTranslation') <> nil) then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
@@ -2596,12 +2729,12 @@ if ProtoInstance145 <> nil then
 if ProtoInstance145Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
 ProtoInstance152 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance152.X3DName := 'pdeltaPI';
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('sliderTranslation') <> nil) then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('textString') <> nil) then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
 end;
 
 procedure InitslidersPart9;
 begin
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('sliderTranslation') <> nil) then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('textString') <> nil) then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
 if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterScale') <> nil) then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
 if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterName') <> nil) then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
 if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('orbScript') <> nil) then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;

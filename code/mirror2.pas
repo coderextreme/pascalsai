@@ -97,6 +97,7 @@ type
     FField_old: TSFInt32;
     FBack_old: TSFInt32;
     FDirty_old: Boolean;
+    FFlushing_old: Boolean;
     FMasterGain: Single;
     FTimers: TScript46Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -240,6 +241,7 @@ begin
   FField_old := nil;
   FBack_old := TSFInt32.Create(nil, False, 'old', 0);
   FDirty_old := False;
+  FFlushing_old := False;
   if AField_frontUrls <> nil then
   begin
     SetLength(FfrontUrls, AField_frontUrls.Items.Count);
@@ -385,10 +387,15 @@ begin
     begin
       FField_old.Value := Fold;
       FBack_old.Value := Fold;
-      if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
-        FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
-      else
-        FField_old.EventOut.Send(FBack_old, Time);
+      FFlushing_old := True;
+      try
+        if (FField_old.ParentNode is TX3DNode) and (TX3DNode(FField_old.ParentNode).Scene <> nil) then
+          FField_old.EventOut.Send(FBack_old, TX3DNode(FField_old.ParentNode).Scene.NextEventTime)
+        else
+          FField_old.EventOut.Send(FBack_old, Time);
+      finally
+        FFlushing_old := False;
+      end;
     end;
   end;
 end;
@@ -817,6 +824,7 @@ procedure TScript46Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   side: Integer;
 begin
+  if not (Value is TSFFloat) then Exit;
   side := Floor((TSFFloat(Value)).Value * Length(FfrontUrls));
   if side > Length(FfrontUrls) - 1 then
   begin

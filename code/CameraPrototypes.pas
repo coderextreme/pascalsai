@@ -94,50 +94,62 @@ type
     FField_description: TSFString;
     FBack_description: TSFString;
     FDirty_description: Boolean;
+    FFlushing_description: Boolean;
     Fposition: TVector3;
     FField_position: TSFVec3f;
     FBack_position: TSFVec3f;
     FDirty_position: Boolean;
+    FFlushing_position: Boolean;
     Forientation: TVector4;
     FField_orientation: TSFRotation;
     FBack_orientation: TSFRotation;
     FDirty_orientation: Boolean;
+    FFlushing_orientation: Boolean;
     FfieldOfView: Single;
     FField_fieldOfView: TSFFloat;
     FBack_fieldOfView: TSFFloat;
     FDirty_fieldOfView: Boolean;
+    FFlushing_fieldOfView: Boolean;
     FnearClipPlane: Single;
     FField_nearClipPlane: TSFFloat;
     FBack_nearClipPlane: TSFFloat;
     FDirty_nearClipPlane: Boolean;
+    FFlushing_nearClipPlane: Boolean;
     FfarClipPlane: Single;
     FField_farClipPlane: TSFFloat;
     FBack_farClipPlane: TSFFloat;
     FDirty_farClipPlane: Boolean;
+    FFlushing_farClipPlane: Boolean;
     Fshots: TScript50Script_MFNodeArray;
     FField_shots: TMFNode;
     FBack_shots: TMFNode;
     FDirty_shots: Boolean;
+    FFlushing_shots: Boolean;
     FfilterColor: TVector3;
     FField_filterColor: TSFColor;
     FBack_filterColor: TSFColor;
     FDirty_filterColor: Boolean;
+    FFlushing_filterColor: Boolean;
     FfilterTransparency: Single;
     FField_filterTransparency: TSFFloat;
     FBack_filterTransparency: TSFFloat;
     FDirty_filterTransparency: Boolean;
+    FFlushing_filterTransparency: Boolean;
     FupVector: TVector3;
     FField_upVector: TSFVec3f;
     FBack_upVector: TSFVec3f;
     FDirty_upVector: Boolean;
+    FFlushing_upVector: Boolean;
     FfStop: Single;
     FField_fStop: TSFFloat;
     FBack_fStop: TSFFloat;
     FDirty_fStop: Boolean;
+    FFlushing_fStop: Boolean;
     FfocusDistance: Single;
     FField_focusDistance: TSFFloat;
     FBack_focusDistance: TSFFloat;
     FDirty_focusDistance: Boolean;
+    FFlushing_focusDistance: Boolean;
     FisActive: Boolean;
     FEvent_isActive: TX3DEvent;
     FBack_isActive: TSFBool;
@@ -150,6 +162,7 @@ type
     FField_offlineRender: TSFNode;
     FBack_offlineRender: TSFNode;
     FDirty_offlineRender: Boolean;
+    FFlushing_offlineRender: Boolean;
     FViewpointNode: TX3DNode;
     FNavInfoNode: TX3DNode;
     FCameraPI: TX3DNode;
@@ -158,18 +171,22 @@ type
     FField_key: TMFFloat;
     FBack_key: TMFFloat;
     FDirty_key: Boolean;
+    FFlushing_key: Boolean;
     FkeyValuePosition: TScript50Script_MFVec3Array;
     FField_keyValuePosition: TMFVec3f;
     FBack_keyValuePosition: TMFVec3f;
     FDirty_keyValuePosition: Boolean;
+    FFlushing_keyValuePosition: Boolean;
     FkeyValueOrientation: TScript50Script_MFVec4Array;
     FField_keyValueOrientation: TMFRotation;
     FBack_keyValueOrientation: TMFRotation;
     FDirty_keyValueOrientation: Boolean;
+    FFlushing_keyValueOrientation: Boolean;
     Fanimated: Boolean;
     FField_animated: TSFBool;
     FBack_animated: TSFBool;
     FDirty_animated: Boolean;
+    FFlushing_animated: Boolean;
     Finitialized: Boolean;
     FshotCount: Int32;
     FmovesCount: Int32;
@@ -336,38 +353,47 @@ type
     FField_description: TSFString;
     FBack_description: TSFString;
     FDirty_description: Boolean;
+    FFlushing_description: Boolean;
     Fenabled: Boolean;
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
     FDirty_enabled: Boolean;
+    FFlushing_enabled: Boolean;
     Fmoves: TScript107Script_MFNodeArray;
     FField_moves: TMFNode;
     FBack_moves: TMFNode;
     FDirty_moves: Boolean;
+    FFlushing_moves: Boolean;
     FinitialPosition: TVector3;
     FField_initialPosition: TSFVec3f;
     FBack_initialPosition: TSFVec3f;
     FDirty_initialPosition: Boolean;
+    FFlushing_initialPosition: Boolean;
     FinitialOrientation: TVector4;
     FField_initialOrientation: TSFRotation;
     FBack_initialOrientation: TSFRotation;
     FDirty_initialOrientation: Boolean;
+    FFlushing_initialOrientation: Boolean;
     FinitialAimPoint: TVector3;
     FField_initialAimPoint: TSFVec3f;
     FBack_initialAimPoint: TSFVec3f;
     FDirty_initialAimPoint: Boolean;
+    FFlushing_initialAimPoint: Boolean;
     FinitialFieldOfView: Single;
     FField_initialFieldOfView: TSFFloat;
     FBack_initialFieldOfView: TSFFloat;
     FDirty_initialFieldOfView: Boolean;
+    FFlushing_initialFieldOfView: Boolean;
     FinitialFStop: Single;
     FField_initialFStop: TSFFloat;
     FBack_initialFStop: TSFFloat;
     FDirty_initialFStop: Boolean;
+    FFlushing_initialFStop: Boolean;
     FinitialFocusDistance: Single;
     FField_initialFocusDistance: TSFFloat;
     FBack_initialFocusDistance: TSFFloat;
     FDirty_initialFocusDistance: Boolean;
+    FFlushing_initialFocusDistance: Boolean;
     FshotDuration: Double;
     FEvent_shotDuration: TX3DEvent;
     FBack_shotDuration: TSFTime;
@@ -381,14 +407,17 @@ type
     FField_key: TMFFloat;
     FBack_key: TMFFloat;
     FDirty_key: Boolean;
+    FFlushing_key: Boolean;
     FkeyValuePosition: TScript107Script_MFVec3Array;
     FField_keyValuePosition: TMFVec3f;
     FBack_keyValuePosition: TMFVec3f;
     FDirty_keyValuePosition: Boolean;
+    FFlushing_keyValuePosition: Boolean;
     FkeyValueOrientation: TScript107Script_MFVec4Array;
     FField_keyValueOrientation: TMFRotation;
     FBack_keyValueOrientation: TMFRotation;
     FDirty_keyValueOrientation: Boolean;
+    FFlushing_keyValueOrientation: Boolean;
     FLastTime_set_description: TX3DTime;
     FLastTime_set_enabled: TX3DTime;
     FLastTime_set_moves: TX3DTime;
@@ -508,42 +537,52 @@ type
     FField_description: TSFString;
     FBack_description: TSFString;
     FDirty_description: Boolean;
+    FFlushing_description: Boolean;
     Fenabled: Boolean;
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
     FDirty_enabled: Boolean;
+    FFlushing_enabled: Boolean;
     Fduration: Single;
     FField_duration: TSFFloat;
     FBack_duration: TSFFloat;
     FDirty_duration: Boolean;
+    FFlushing_duration: Boolean;
     FgoalPosition: TVector3;
     FField_goalPosition: TSFVec3f;
     FBack_goalPosition: TSFVec3f;
     FDirty_goalPosition: Boolean;
+    FFlushing_goalPosition: Boolean;
     FgoalOrientation: TVector4;
     FField_goalOrientation: TSFRotation;
     FBack_goalOrientation: TSFRotation;
     FDirty_goalOrientation: Boolean;
+    FFlushing_goalOrientation: Boolean;
     Ftracking: Boolean;
     FField_tracking: TSFBool;
     FBack_tracking: TSFBool;
     FDirty_tracking: Boolean;
+    FFlushing_tracking: Boolean;
     FgoalAimPoint: TVector3;
     FField_goalAimPoint: TSFVec3f;
     FBack_goalAimPoint: TSFVec3f;
     FDirty_goalAimPoint: Boolean;
+    FFlushing_goalAimPoint: Boolean;
     FgoalFieldOfView: Single;
     FField_goalFieldOfView: TSFFloat;
     FBack_goalFieldOfView: TSFFloat;
     FDirty_goalFieldOfView: Boolean;
+    FFlushing_goalFieldOfView: Boolean;
     FgoalFStop: Single;
     FField_goalFStop: TSFFloat;
     FBack_goalFStop: TSFFloat;
     FDirty_goalFStop: Boolean;
+    FFlushing_goalFStop: Boolean;
     FgoalFocusDistance: Single;
     FField_goalFocusDistance: TSFFloat;
     FBack_goalFocusDistance: TSFFloat;
     FDirty_goalFocusDistance: Boolean;
+    FFlushing_goalFocusDistance: Boolean;
     FisActive: Boolean;
     FEvent_isActive: TX3DEvent;
     FBack_isActive: TSFBool;
@@ -658,22 +697,27 @@ type
     FField_description: TSFString;
     FBack_description: TSFString;
     FDirty_description: Boolean;
+    FFlushing_description: Boolean;
     Fenabled: Boolean;
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
     FDirty_enabled: Boolean;
+    FFlushing_enabled: Boolean;
     FframeRate: Single;
     FField_frameRate: TSFFloat;
     FBack_frameRate: TSFFloat;
     FDirty_frameRate: Boolean;
+    FFlushing_frameRate: Boolean;
     FframeSize: TVector2;
     FField_frameSize: TSFVec2f;
     FBack_frameSize: TSFVec2f;
     FDirty_frameSize: Boolean;
+    FFlushing_frameSize: Boolean;
     FpixelAspectRatio: Single;
     FField_pixelAspectRatio: TSFFloat;
     FBack_pixelAspectRatio: TSFFloat;
     FDirty_pixelAspectRatio: Boolean;
+    FFlushing_pixelAspectRatio: Boolean;
     Fprogress: Single;
     FEvent_progress: TX3DEvent;
     FBack_progress: TSFFloat;
@@ -980,50 +1024,62 @@ begin
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
   FDirty_description := False;
+  FFlushing_description := False;
   Fposition := Vector3(0, 0, 0);
   FField_position := nil;
   FBack_position := TSFVec3f.Create(nil, False, 'position', Vector3(0, 0, 0));
   FDirty_position := False;
+  FFlushing_position := False;
   Forientation := Vector4(0, 0, 1, 0);
   FField_orientation := nil;
   FBack_orientation := TSFRotation.Create(nil, False, 'orientation', Vector4(0, 0, 1, 0));
   FDirty_orientation := False;
+  FFlushing_orientation := False;
   FfieldOfView := 0.0;
   FField_fieldOfView := nil;
   FBack_fieldOfView := TSFFloat.Create(nil, False, 'fieldOfView', 0.0);
   FDirty_fieldOfView := False;
+  FFlushing_fieldOfView := False;
   FnearClipPlane := 0.0;
   FField_nearClipPlane := nil;
   FBack_nearClipPlane := TSFFloat.Create(nil, False, 'nearClipPlane', 0.0);
   FDirty_nearClipPlane := False;
+  FFlushing_nearClipPlane := False;
   FfarClipPlane := 0.0;
   FField_farClipPlane := nil;
   FBack_farClipPlane := TSFFloat.Create(nil, False, 'farClipPlane', 0.0);
   FDirty_farClipPlane := False;
+  FFlushing_farClipPlane := False;
   Fshots := nil;
   FField_shots := nil;
   FBack_shots := TMFNode.CreateUndefined(nil, False, 'shots');
   FDirty_shots := False;
+  FFlushing_shots := False;
   FfilterColor := Vector3(0, 0, 0);
   FField_filterColor := nil;
   FBack_filterColor := TSFColor.Create(nil, False, 'filterColor', Vector3(0, 0, 0));
   FDirty_filterColor := False;
+  FFlushing_filterColor := False;
   FfilterTransparency := 0.0;
   FField_filterTransparency := nil;
   FBack_filterTransparency := TSFFloat.Create(nil, False, 'filterTransparency', 0.0);
   FDirty_filterTransparency := False;
+  FFlushing_filterTransparency := False;
   FupVector := Vector3(0, 0, 0);
   FField_upVector := nil;
   FBack_upVector := TSFVec3f.Create(nil, False, 'upVector', Vector3(0, 0, 0));
   FDirty_upVector := False;
+  FFlushing_upVector := False;
   FfStop := 0.0;
   FField_fStop := nil;
   FBack_fStop := TSFFloat.Create(nil, False, 'fStop', 0.0);
   FDirty_fStop := False;
+  FFlushing_fStop := False;
   FfocusDistance := 0.0;
   FField_focusDistance := nil;
   FBack_focusDistance := TSFFloat.Create(nil, False, 'focusDistance', 0.0);
   FDirty_focusDistance := False;
+  FFlushing_focusDistance := False;
   FisActive := False;
   FEvent_isActive := nil;
   FBack_isActive := TSFBool.Create(nil, False, 'isActive', False);
@@ -1036,6 +1092,7 @@ begin
   FField_offlineRender := nil;
   FBack_offlineRender := TSFNode.CreateUndefined(nil, False, 'offlineRender');
   FDirty_offlineRender := False;
+  FFlushing_offlineRender := False;
   FViewpointNode := nil;
   FNavInfoNode := nil;
   FCameraPI := nil;
@@ -1044,18 +1101,22 @@ begin
   FField_key := nil;
   FBack_key := TMFFloat.CreateUndefined(nil, False, 'key');
   FDirty_key := False;
+  FFlushing_key := False;
   FkeyValuePosition := nil;
   FField_keyValuePosition := nil;
   FBack_keyValuePosition := TMFVec3f.CreateUndefined(nil, False, 'keyValuePosition');
   FDirty_keyValuePosition := False;
+  FFlushing_keyValuePosition := False;
   FkeyValueOrientation := nil;
   FField_keyValueOrientation := nil;
   FBack_keyValueOrientation := TMFRotation.CreateUndefined(nil, False, 'keyValueOrientation');
   FDirty_keyValueOrientation := False;
+  FFlushing_keyValueOrientation := False;
   Fanimated := False;
   FField_animated := nil;
   FBack_animated := TSFBool.Create(nil, False, 'animated', False);
   FDirty_animated := False;
+  FFlushing_animated := False;
   Finitialized := False;
   FshotCount := 0;
   FmovesCount := 0;
@@ -1319,10 +1380,15 @@ begin
     begin
       FField_description.Value := Fdescription;
       FBack_description.Value := Fdescription;
-      if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
-        FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
-      else
-        FField_description.EventOut.Send(FBack_description, Time);
+      FFlushing_description := True;
+      try
+        if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
+          FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
+        else
+          FField_description.EventOut.Send(FBack_description, Time);
+      finally
+        FFlushing_description := False;
+      end;
     end;
   end;
   if FDirty_position then
@@ -1332,10 +1398,15 @@ begin
     begin
       FField_position.Value := Fposition;
       FBack_position.Value := Fposition;
-      if (FField_position.ParentNode is TX3DNode) and (TX3DNode(FField_position.ParentNode).Scene <> nil) then
-        FField_position.EventOut.Send(FBack_position, TX3DNode(FField_position.ParentNode).Scene.NextEventTime)
-      else
-        FField_position.EventOut.Send(FBack_position, Time);
+      FFlushing_position := True;
+      try
+        if (FField_position.ParentNode is TX3DNode) and (TX3DNode(FField_position.ParentNode).Scene <> nil) then
+          FField_position.EventOut.Send(FBack_position, TX3DNode(FField_position.ParentNode).Scene.NextEventTime)
+        else
+          FField_position.EventOut.Send(FBack_position, Time);
+      finally
+        FFlushing_position := False;
+      end;
     end;
   end;
   if FDirty_orientation then
@@ -1345,10 +1416,15 @@ begin
     begin
       FField_orientation.Value := Forientation;
       FBack_orientation.Value := Forientation;
-      if (FField_orientation.ParentNode is TX3DNode) and (TX3DNode(FField_orientation.ParentNode).Scene <> nil) then
-        FField_orientation.EventOut.Send(FBack_orientation, TX3DNode(FField_orientation.ParentNode).Scene.NextEventTime)
-      else
-        FField_orientation.EventOut.Send(FBack_orientation, Time);
+      FFlushing_orientation := True;
+      try
+        if (FField_orientation.ParentNode is TX3DNode) and (TX3DNode(FField_orientation.ParentNode).Scene <> nil) then
+          FField_orientation.EventOut.Send(FBack_orientation, TX3DNode(FField_orientation.ParentNode).Scene.NextEventTime)
+        else
+          FField_orientation.EventOut.Send(FBack_orientation, Time);
+      finally
+        FFlushing_orientation := False;
+      end;
     end;
   end;
   if FDirty_fieldOfView then
@@ -1358,10 +1434,15 @@ begin
     begin
       FField_fieldOfView.Value := FfieldOfView;
       FBack_fieldOfView.Value := FfieldOfView;
-      if (FField_fieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_fieldOfView.ParentNode).Scene <> nil) then
-        FField_fieldOfView.EventOut.Send(FBack_fieldOfView, TX3DNode(FField_fieldOfView.ParentNode).Scene.NextEventTime)
-      else
-        FField_fieldOfView.EventOut.Send(FBack_fieldOfView, Time);
+      FFlushing_fieldOfView := True;
+      try
+        if (FField_fieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_fieldOfView.ParentNode).Scene <> nil) then
+          FField_fieldOfView.EventOut.Send(FBack_fieldOfView, TX3DNode(FField_fieldOfView.ParentNode).Scene.NextEventTime)
+        else
+          FField_fieldOfView.EventOut.Send(FBack_fieldOfView, Time);
+      finally
+        FFlushing_fieldOfView := False;
+      end;
     end;
   end;
   if FDirty_nearClipPlane then
@@ -1371,10 +1452,15 @@ begin
     begin
       FField_nearClipPlane.Value := FnearClipPlane;
       FBack_nearClipPlane.Value := FnearClipPlane;
-      if (FField_nearClipPlane.ParentNode is TX3DNode) and (TX3DNode(FField_nearClipPlane.ParentNode).Scene <> nil) then
-        FField_nearClipPlane.EventOut.Send(FBack_nearClipPlane, TX3DNode(FField_nearClipPlane.ParentNode).Scene.NextEventTime)
-      else
-        FField_nearClipPlane.EventOut.Send(FBack_nearClipPlane, Time);
+      FFlushing_nearClipPlane := True;
+      try
+        if (FField_nearClipPlane.ParentNode is TX3DNode) and (TX3DNode(FField_nearClipPlane.ParentNode).Scene <> nil) then
+          FField_nearClipPlane.EventOut.Send(FBack_nearClipPlane, TX3DNode(FField_nearClipPlane.ParentNode).Scene.NextEventTime)
+        else
+          FField_nearClipPlane.EventOut.Send(FBack_nearClipPlane, Time);
+      finally
+        FFlushing_nearClipPlane := False;
+      end;
     end;
   end;
   if FDirty_farClipPlane then
@@ -1384,10 +1470,15 @@ begin
     begin
       FField_farClipPlane.Value := FfarClipPlane;
       FBack_farClipPlane.Value := FfarClipPlane;
-      if (FField_farClipPlane.ParentNode is TX3DNode) and (TX3DNode(FField_farClipPlane.ParentNode).Scene <> nil) then
-        FField_farClipPlane.EventOut.Send(FBack_farClipPlane, TX3DNode(FField_farClipPlane.ParentNode).Scene.NextEventTime)
-      else
-        FField_farClipPlane.EventOut.Send(FBack_farClipPlane, Time);
+      FFlushing_farClipPlane := True;
+      try
+        if (FField_farClipPlane.ParentNode is TX3DNode) and (TX3DNode(FField_farClipPlane.ParentNode).Scene <> nil) then
+          FField_farClipPlane.EventOut.Send(FBack_farClipPlane, TX3DNode(FField_farClipPlane.ParentNode).Scene.NextEventTime)
+        else
+          FField_farClipPlane.EventOut.Send(FBack_farClipPlane, Time);
+      finally
+        FFlushing_farClipPlane := False;
+      end;
     end;
   end;
   if FDirty_shots then
@@ -1402,10 +1493,15 @@ begin
         FField_shots.Add(Fshots[_i]);
         FBack_shots.Add(Fshots[_i]);
       end;
-      if (FField_shots.ParentNode is TX3DNode) and (TX3DNode(FField_shots.ParentNode).Scene <> nil) then
-        FField_shots.EventOut.Send(FBack_shots, TX3DNode(FField_shots.ParentNode).Scene.NextEventTime)
-      else
-        FField_shots.EventOut.Send(FBack_shots, Time);
+      FFlushing_shots := True;
+      try
+        if (FField_shots.ParentNode is TX3DNode) and (TX3DNode(FField_shots.ParentNode).Scene <> nil) then
+          FField_shots.EventOut.Send(FBack_shots, TX3DNode(FField_shots.ParentNode).Scene.NextEventTime)
+        else
+          FField_shots.EventOut.Send(FBack_shots, Time);
+      finally
+        FFlushing_shots := False;
+      end;
     end;
   end;
   if FDirty_filterColor then
@@ -1415,10 +1511,15 @@ begin
     begin
       FField_filterColor.Value := FfilterColor;
       FBack_filterColor.Value := FfilterColor;
-      if (FField_filterColor.ParentNode is TX3DNode) and (TX3DNode(FField_filterColor.ParentNode).Scene <> nil) then
-        FField_filterColor.EventOut.Send(FBack_filterColor, TX3DNode(FField_filterColor.ParentNode).Scene.NextEventTime)
-      else
-        FField_filterColor.EventOut.Send(FBack_filterColor, Time);
+      FFlushing_filterColor := True;
+      try
+        if (FField_filterColor.ParentNode is TX3DNode) and (TX3DNode(FField_filterColor.ParentNode).Scene <> nil) then
+          FField_filterColor.EventOut.Send(FBack_filterColor, TX3DNode(FField_filterColor.ParentNode).Scene.NextEventTime)
+        else
+          FField_filterColor.EventOut.Send(FBack_filterColor, Time);
+      finally
+        FFlushing_filterColor := False;
+      end;
     end;
   end;
   if FDirty_filterTransparency then
@@ -1428,10 +1529,15 @@ begin
     begin
       FField_filterTransparency.Value := FfilterTransparency;
       FBack_filterTransparency.Value := FfilterTransparency;
-      if (FField_filterTransparency.ParentNode is TX3DNode) and (TX3DNode(FField_filterTransparency.ParentNode).Scene <> nil) then
-        FField_filterTransparency.EventOut.Send(FBack_filterTransparency, TX3DNode(FField_filterTransparency.ParentNode).Scene.NextEventTime)
-      else
-        FField_filterTransparency.EventOut.Send(FBack_filterTransparency, Time);
+      FFlushing_filterTransparency := True;
+      try
+        if (FField_filterTransparency.ParentNode is TX3DNode) and (TX3DNode(FField_filterTransparency.ParentNode).Scene <> nil) then
+          FField_filterTransparency.EventOut.Send(FBack_filterTransparency, TX3DNode(FField_filterTransparency.ParentNode).Scene.NextEventTime)
+        else
+          FField_filterTransparency.EventOut.Send(FBack_filterTransparency, Time);
+      finally
+        FFlushing_filterTransparency := False;
+      end;
     end;
   end;
   if FDirty_upVector then
@@ -1441,10 +1547,15 @@ begin
     begin
       FField_upVector.Value := FupVector;
       FBack_upVector.Value := FupVector;
-      if (FField_upVector.ParentNode is TX3DNode) and (TX3DNode(FField_upVector.ParentNode).Scene <> nil) then
-        FField_upVector.EventOut.Send(FBack_upVector, TX3DNode(FField_upVector.ParentNode).Scene.NextEventTime)
-      else
-        FField_upVector.EventOut.Send(FBack_upVector, Time);
+      FFlushing_upVector := True;
+      try
+        if (FField_upVector.ParentNode is TX3DNode) and (TX3DNode(FField_upVector.ParentNode).Scene <> nil) then
+          FField_upVector.EventOut.Send(FBack_upVector, TX3DNode(FField_upVector.ParentNode).Scene.NextEventTime)
+        else
+          FField_upVector.EventOut.Send(FBack_upVector, Time);
+      finally
+        FFlushing_upVector := False;
+      end;
     end;
   end;
   if FDirty_fStop then
@@ -1454,10 +1565,15 @@ begin
     begin
       FField_fStop.Value := FfStop;
       FBack_fStop.Value := FfStop;
-      if (FField_fStop.ParentNode is TX3DNode) and (TX3DNode(FField_fStop.ParentNode).Scene <> nil) then
-        FField_fStop.EventOut.Send(FBack_fStop, TX3DNode(FField_fStop.ParentNode).Scene.NextEventTime)
-      else
-        FField_fStop.EventOut.Send(FBack_fStop, Time);
+      FFlushing_fStop := True;
+      try
+        if (FField_fStop.ParentNode is TX3DNode) and (TX3DNode(FField_fStop.ParentNode).Scene <> nil) then
+          FField_fStop.EventOut.Send(FBack_fStop, TX3DNode(FField_fStop.ParentNode).Scene.NextEventTime)
+        else
+          FField_fStop.EventOut.Send(FBack_fStop, Time);
+      finally
+        FFlushing_fStop := False;
+      end;
     end;
   end;
   if FDirty_focusDistance then
@@ -1467,10 +1583,15 @@ begin
     begin
       FField_focusDistance.Value := FfocusDistance;
       FBack_focusDistance.Value := FfocusDistance;
-      if (FField_focusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_focusDistance.ParentNode).Scene <> nil) then
-        FField_focusDistance.EventOut.Send(FBack_focusDistance, TX3DNode(FField_focusDistance.ParentNode).Scene.NextEventTime)
-      else
-        FField_focusDistance.EventOut.Send(FBack_focusDistance, Time);
+      FFlushing_focusDistance := True;
+      try
+        if (FField_focusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_focusDistance.ParentNode).Scene <> nil) then
+          FField_focusDistance.EventOut.Send(FBack_focusDistance, TX3DNode(FField_focusDistance.ParentNode).Scene.NextEventTime)
+        else
+          FField_focusDistance.EventOut.Send(FBack_focusDistance, Time);
+      finally
+        FFlushing_focusDistance := False;
+      end;
     end;
   end;
   if FDirty_isActive then
@@ -1498,10 +1619,15 @@ begin
     begin
       FField_offlineRender.Value := FofflineRender;
       FBack_offlineRender.Value := FofflineRender;
-      if (FField_offlineRender.ParentNode is TX3DNode) and (TX3DNode(FField_offlineRender.ParentNode).Scene <> nil) then
-        FField_offlineRender.EventOut.Send(FBack_offlineRender, TX3DNode(FField_offlineRender.ParentNode).Scene.NextEventTime)
-      else
-        FField_offlineRender.EventOut.Send(FBack_offlineRender, Time);
+      FFlushing_offlineRender := True;
+      try
+        if (FField_offlineRender.ParentNode is TX3DNode) and (TX3DNode(FField_offlineRender.ParentNode).Scene <> nil) then
+          FField_offlineRender.EventOut.Send(FBack_offlineRender, TX3DNode(FField_offlineRender.ParentNode).Scene.NextEventTime)
+        else
+          FField_offlineRender.EventOut.Send(FBack_offlineRender, Time);
+      finally
+        FFlushing_offlineRender := False;
+      end;
     end;
   end;
   if FDirty_key then
@@ -1516,10 +1642,15 @@ begin
         FField_key.Items.Add(Fkey[_i]);
         FBack_key.Items.Add(Fkey[_i]);
       end;
-      if (FField_key.ParentNode is TX3DNode) and (TX3DNode(FField_key.ParentNode).Scene <> nil) then
-        FField_key.EventOut.Send(FBack_key, TX3DNode(FField_key.ParentNode).Scene.NextEventTime)
-      else
-        FField_key.EventOut.Send(FBack_key, Time);
+      FFlushing_key := True;
+      try
+        if (FField_key.ParentNode is TX3DNode) and (TX3DNode(FField_key.ParentNode).Scene <> nil) then
+          FField_key.EventOut.Send(FBack_key, TX3DNode(FField_key.ParentNode).Scene.NextEventTime)
+        else
+          FField_key.EventOut.Send(FBack_key, Time);
+      finally
+        FFlushing_key := False;
+      end;
     end;
   end;
   if FDirty_keyValuePosition then
@@ -1534,10 +1665,15 @@ begin
         FField_keyValuePosition.Items.Add(FkeyValuePosition[_i]);
         FBack_keyValuePosition.Items.Add(FkeyValuePosition[_i]);
       end;
-      if (FField_keyValuePosition.ParentNode is TX3DNode) and (TX3DNode(FField_keyValuePosition.ParentNode).Scene <> nil) then
-        FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, TX3DNode(FField_keyValuePosition.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, Time);
+      FFlushing_keyValuePosition := True;
+      try
+        if (FField_keyValuePosition.ParentNode is TX3DNode) and (TX3DNode(FField_keyValuePosition.ParentNode).Scene <> nil) then
+          FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, TX3DNode(FField_keyValuePosition.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, Time);
+      finally
+        FFlushing_keyValuePosition := False;
+      end;
     end;
   end;
   if FDirty_keyValueOrientation then
@@ -1552,10 +1688,15 @@ begin
         FField_keyValueOrientation.Items.Add(FkeyValueOrientation[_i]);
         FBack_keyValueOrientation.Items.Add(FkeyValueOrientation[_i]);
       end;
-      if (FField_keyValueOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_keyValueOrientation.ParentNode).Scene <> nil) then
-        FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, TX3DNode(FField_keyValueOrientation.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, Time);
+      FFlushing_keyValueOrientation := True;
+      try
+        if (FField_keyValueOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_keyValueOrientation.ParentNode).Scene <> nil) then
+          FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, TX3DNode(FField_keyValueOrientation.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, Time);
+      finally
+        FFlushing_keyValueOrientation := False;
+      end;
     end;
   end;
   if FDirty_animated then
@@ -1565,10 +1706,15 @@ begin
     begin
       FField_animated.Value := Fanimated;
       FBack_animated.Value := Fanimated;
-      if (FField_animated.ParentNode is TX3DNode) and (TX3DNode(FField_animated.ParentNode).Scene <> nil) then
-        FField_animated.EventOut.Send(FBack_animated, TX3DNode(FField_animated.ParentNode).Scene.NextEventTime)
-      else
-        FField_animated.EventOut.Send(FBack_animated, Time);
+      FFlushing_animated := True;
+      try
+        if (FField_animated.ParentNode is TX3DNode) and (TX3DNode(FField_animated.ParentNode).Scene <> nil) then
+          FField_animated.EventOut.Send(FBack_animated, TX3DNode(FField_animated.ParentNode).Scene.NextEventTime)
+        else
+          FField_animated.EventOut.Send(FBack_animated, Time);
+      finally
+        FFlushing_animated := False;
+      end;
     end;
   end;
 end;
@@ -2596,6 +2742,7 @@ end;
 
 procedure TScript50Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFFloat) then Exit;
   if Fanimated then
     CheckShots(True, Time);
   if FframeCount = 0 then
@@ -2641,6 +2788,7 @@ end;
 
 procedure TScript50Script.Set_bind(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   if Finitialized = False then
   begin
     CheckShots(True, Time);
@@ -2664,8 +2812,10 @@ end;
 
 procedure TScript50Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_description then Exit;
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
+  if not (Value is TSFString) then Exit;
   Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
@@ -2678,8 +2828,10 @@ end;
 
 procedure TScript50Script.Set_position(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_position then Exit;
   if (Time.Seconds = FLastTime_set_position.Seconds) and (Time.PlusTicks = FLastTime_set_position.PlusTicks) then Exit;
   FLastTime_set_position := Time;
+  if not (Value is TSFVec3f) then Exit;
   Fposition := (TSFVec3f(Value)).Value;
   FDirty_position := True;
   FlushOutputs(Time);
@@ -2692,8 +2844,10 @@ end;
 
 procedure TScript50Script.Set_orientation(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_orientation then Exit;
   if (Time.Seconds = FLastTime_set_orientation.Seconds) and (Time.PlusTicks = FLastTime_set_orientation.PlusTicks) then Exit;
   FLastTime_set_orientation := Time;
+  if not (Value is TSFRotation) then Exit;
   Forientation := (TSFRotation(Value)).Value;
   FDirty_orientation := True;
   FlushOutputs(Time);
@@ -2706,8 +2860,10 @@ end;
 
 procedure TScript50Script.Set_fieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_fieldOfView then Exit;
   if (Time.Seconds = FLastTime_set_fieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_fieldOfView.PlusTicks) then Exit;
   FLastTime_set_fieldOfView := Time;
+  if not (Value is TSFFloat) then Exit;
   FfieldOfView := (TSFFloat(Value)).Value;
   FDirty_fieldOfView := True;
   FlushOutputs(Time);
@@ -2720,8 +2876,10 @@ end;
 
 procedure TScript50Script.Set_nearClipPlane(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_nearClipPlane then Exit;
   if (Time.Seconds = FLastTime_set_nearClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_nearClipPlane.PlusTicks) then Exit;
   FLastTime_set_nearClipPlane := Time;
+  if not (Value is TSFFloat) then Exit;
   FnearClipPlane := (TSFFloat(Value)).Value;
   FDirty_nearClipPlane := True;
   FlushOutputs(Time);
@@ -2734,8 +2892,10 @@ end;
 
 procedure TScript50Script.Set_farClipPlane(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_farClipPlane then Exit;
   if (Time.Seconds = FLastTime_set_farClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_farClipPlane.PlusTicks) then Exit;
   FLastTime_set_farClipPlane := Time;
+  if not (Value is TSFFloat) then Exit;
   FfarClipPlane := (TSFFloat(Value)).Value;
   FDirty_farClipPlane := True;
   FlushOutputs(Time);
@@ -2750,6 +2910,7 @@ procedure TScript50Script.Set_shots(Value: TX3DField; const Time: TX3DTime);
 var
   _arg_eventValue: TScript50Script_MFNodeArray;
 begin
+  if FFlushing_shots then Exit;
   if (Time.Seconds = FLastTime_set_shots.Seconds) and (Time.PlusTicks = FLastTime_set_shots.PlusTicks) then Exit;
   FLastTime_set_shots := Time;
   _arg_eventValue := FieldToMFNode(Value);
@@ -2765,8 +2926,10 @@ end;
 
 procedure TScript50Script.Set_filterColor(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_filterColor then Exit;
   if (Time.Seconds = FLastTime_set_filterColor.Seconds) and (Time.PlusTicks = FLastTime_set_filterColor.PlusTicks) then Exit;
   FLastTime_set_filterColor := Time;
+  if not (Value is TSFColor) then Exit;
   FfilterColor := (TSFColor(Value)).Value;
   FDirty_filterColor := True;
   FlushOutputs(Time);
@@ -2779,8 +2942,10 @@ end;
 
 procedure TScript50Script.Set_filterTransparency(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_filterTransparency then Exit;
   if (Time.Seconds = FLastTime_set_filterTransparency.Seconds) and (Time.PlusTicks = FLastTime_set_filterTransparency.PlusTicks) then Exit;
   FLastTime_set_filterTransparency := Time;
+  if not (Value is TSFFloat) then Exit;
   FfilterTransparency := (TSFFloat(Value)).Value;
   FDirty_filterTransparency := True;
   FlushOutputs(Time);
@@ -2793,8 +2958,10 @@ end;
 
 procedure TScript50Script.Set_upVector(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_upVector then Exit;
   if (Time.Seconds = FLastTime_set_upVector.Seconds) and (Time.PlusTicks = FLastTime_set_upVector.PlusTicks) then Exit;
   FLastTime_set_upVector := Time;
+  if not (Value is TSFVec3f) then Exit;
   FupVector := (TSFVec3f(Value)).Value;
   FDirty_upVector := True;
   FlushOutputs(Time);
@@ -2807,8 +2974,10 @@ end;
 
 procedure TScript50Script.Set_fStop(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_fStop then Exit;
   if (Time.Seconds = FLastTime_set_fStop.Seconds) and (Time.PlusTicks = FLastTime_set_fStop.PlusTicks) then Exit;
   FLastTime_set_fStop := Time;
+  if not (Value is TSFFloat) then Exit;
   FfStop := (TSFFloat(Value)).Value;
   FDirty_fStop := True;
   FlushOutputs(Time);
@@ -2821,8 +2990,10 @@ end;
 
 procedure TScript50Script.Set_focusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_focusDistance then Exit;
   if (Time.Seconds = FLastTime_set_focusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_focusDistance.PlusTicks) then Exit;
   FLastTime_set_focusDistance := Time;
+  if not (Value is TSFFloat) then Exit;
   FfocusDistance := (TSFFloat(Value)).Value;
   FDirty_focusDistance := True;
   FlushOutputs(Time);
@@ -2835,8 +3006,10 @@ end;
 
 procedure TScript50Script.Set_offlineRender(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_offlineRender then Exit;
   if (Time.Seconds = FLastTime_set_offlineRender.Seconds) and (Time.PlusTicks = FLastTime_set_offlineRender.PlusTicks) then Exit;
   FLastTime_set_offlineRender := Time;
+  if not (Value is TSFNode) then Exit;
   FofflineRender := (TSFNode(Value)).Value;
   FDirty_offlineRender := True;
   FlushOutputs(Time);
@@ -2851,6 +3024,7 @@ procedure TScript50Script.Set_key(Value: TX3DField; const Time: TX3DTime);
 var
   _arg_eventValue: TScript50Script_MFFloatArray;
 begin
+  if FFlushing_key then Exit;
   if (Time.Seconds = FLastTime_set_key.Seconds) and (Time.PlusTicks = FLastTime_set_key.PlusTicks) then Exit;
   FLastTime_set_key := Time;
   _arg_eventValue := FieldToMFFloat(Value);
@@ -2868,6 +3042,7 @@ procedure TScript50Script.Set_keyValuePosition(Value: TX3DField; const Time: TX3
 var
   _arg_eventValue: TScript50Script_MFVec3Array;
 begin
+  if FFlushing_keyValuePosition then Exit;
   if (Time.Seconds = FLastTime_set_keyValuePosition.Seconds) and (Time.PlusTicks = FLastTime_set_keyValuePosition.PlusTicks) then Exit;
   FLastTime_set_keyValuePosition := Time;
   _arg_eventValue := FieldToMFVec3(Value);
@@ -2885,6 +3060,7 @@ procedure TScript50Script.Set_keyValueOrientation(Value: TX3DField; const Time: 
 var
   _arg_eventValue: TScript50Script_MFVec4Array;
 begin
+  if FFlushing_keyValueOrientation then Exit;
   if (Time.Seconds = FLastTime_set_keyValueOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_keyValueOrientation.PlusTicks) then Exit;
   FLastTime_set_keyValueOrientation := Time;
   _arg_eventValue := FieldToMFVec4(Value);
@@ -2900,8 +3076,10 @@ end;
 
 procedure TScript50Script.Set_animated(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_animated then Exit;
   if (Time.Seconds = FLastTime_set_animated.Seconds) and (Time.PlusTicks = FLastTime_set_animated.PlusTicks) then Exit;
   FLastTime_set_animated := Time;
+  if not (Value is TSFBool) then Exit;
   Fanimated := (TSFBool(Value)).Value;
   FDirty_animated := True;
   FlushOutputs(Time);
@@ -2942,38 +3120,47 @@ begin
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
   FDirty_description := False;
+  FFlushing_description := False;
   Fenabled := False;
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
   FDirty_enabled := False;
+  FFlushing_enabled := False;
   Fmoves := nil;
   FField_moves := nil;
   FBack_moves := TMFNode.CreateUndefined(nil, False, 'moves');
   FDirty_moves := False;
+  FFlushing_moves := False;
   FinitialPosition := Vector3(0, 0, 0);
   FField_initialPosition := nil;
   FBack_initialPosition := TSFVec3f.Create(nil, False, 'initialPosition', Vector3(0, 0, 0));
   FDirty_initialPosition := False;
+  FFlushing_initialPosition := False;
   FinitialOrientation := Vector4(0, 0, 1, 0);
   FField_initialOrientation := nil;
   FBack_initialOrientation := TSFRotation.Create(nil, False, 'initialOrientation', Vector4(0, 0, 1, 0));
   FDirty_initialOrientation := False;
+  FFlushing_initialOrientation := False;
   FinitialAimPoint := Vector3(0, 0, 0);
   FField_initialAimPoint := nil;
   FBack_initialAimPoint := TSFVec3f.Create(nil, False, 'initialAimPoint', Vector3(0, 0, 0));
   FDirty_initialAimPoint := False;
+  FFlushing_initialAimPoint := False;
   FinitialFieldOfView := 0.0;
   FField_initialFieldOfView := nil;
   FBack_initialFieldOfView := TSFFloat.Create(nil, False, 'initialFieldOfView', 0.0);
   FDirty_initialFieldOfView := False;
+  FFlushing_initialFieldOfView := False;
   FinitialFStop := 0.0;
   FField_initialFStop := nil;
   FBack_initialFStop := TSFFloat.Create(nil, False, 'initialFStop', 0.0);
   FDirty_initialFStop := False;
+  FFlushing_initialFStop := False;
   FinitialFocusDistance := 0.0;
   FField_initialFocusDistance := nil;
   FBack_initialFocusDistance := TSFFloat.Create(nil, False, 'initialFocusDistance', 0.0);
   FDirty_initialFocusDistance := False;
+  FFlushing_initialFocusDistance := False;
   FshotDuration := 0.0;
   FEvent_shotDuration := nil;
   FBack_shotDuration := TSFTime.Create(nil, False, 'shotDuration', 0.0);
@@ -2987,14 +3174,17 @@ begin
   FField_key := nil;
   FBack_key := TMFFloat.CreateUndefined(nil, False, 'key');
   FDirty_key := False;
+  FFlushing_key := False;
   FkeyValuePosition := nil;
   FField_keyValuePosition := nil;
   FBack_keyValuePosition := TMFVec3f.CreateUndefined(nil, False, 'keyValuePosition');
   FDirty_keyValuePosition := False;
+  FFlushing_keyValuePosition := False;
   FkeyValueOrientation := nil;
   FField_keyValueOrientation := nil;
   FBack_keyValueOrientation := TMFRotation.CreateUndefined(nil, False, 'keyValueOrientation');
   FDirty_keyValueOrientation := False;
+  FFlushing_keyValueOrientation := False;
   FLastTime_set_description := TX3DTime.Oldest;
   FLastTime_set_enabled := TX3DTime.Oldest;
   FLastTime_set_moves := TX3DTime.Oldest;
@@ -3186,10 +3376,15 @@ begin
     begin
       FField_description.Value := Fdescription;
       FBack_description.Value := Fdescription;
-      if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
-        FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
-      else
-        FField_description.EventOut.Send(FBack_description, Time);
+      FFlushing_description := True;
+      try
+        if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
+          FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
+        else
+          FField_description.EventOut.Send(FBack_description, Time);
+      finally
+        FFlushing_description := False;
+      end;
     end;
   end;
   if FDirty_enabled then
@@ -3199,10 +3394,15 @@ begin
     begin
       FField_enabled.Value := Fenabled;
       FBack_enabled.Value := Fenabled;
-      if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
-        FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
-      else
-        FField_enabled.EventOut.Send(FBack_enabled, Time);
+      FFlushing_enabled := True;
+      try
+        if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
+          FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
+        else
+          FField_enabled.EventOut.Send(FBack_enabled, Time);
+      finally
+        FFlushing_enabled := False;
+      end;
     end;
   end;
   if FDirty_moves then
@@ -3217,10 +3417,15 @@ begin
         FField_moves.Add(Fmoves[_i]);
         FBack_moves.Add(Fmoves[_i]);
       end;
-      if (FField_moves.ParentNode is TX3DNode) and (TX3DNode(FField_moves.ParentNode).Scene <> nil) then
-        FField_moves.EventOut.Send(FBack_moves, TX3DNode(FField_moves.ParentNode).Scene.NextEventTime)
-      else
-        FField_moves.EventOut.Send(FBack_moves, Time);
+      FFlushing_moves := True;
+      try
+        if (FField_moves.ParentNode is TX3DNode) and (TX3DNode(FField_moves.ParentNode).Scene <> nil) then
+          FField_moves.EventOut.Send(FBack_moves, TX3DNode(FField_moves.ParentNode).Scene.NextEventTime)
+        else
+          FField_moves.EventOut.Send(FBack_moves, Time);
+      finally
+        FFlushing_moves := False;
+      end;
     end;
   end;
   if FDirty_initialPosition then
@@ -3230,10 +3435,15 @@ begin
     begin
       FField_initialPosition.Value := FinitialPosition;
       FBack_initialPosition.Value := FinitialPosition;
-      if (FField_initialPosition.ParentNode is TX3DNode) and (TX3DNode(FField_initialPosition.ParentNode).Scene <> nil) then
-        FField_initialPosition.EventOut.Send(FBack_initialPosition, TX3DNode(FField_initialPosition.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialPosition.EventOut.Send(FBack_initialPosition, Time);
+      FFlushing_initialPosition := True;
+      try
+        if (FField_initialPosition.ParentNode is TX3DNode) and (TX3DNode(FField_initialPosition.ParentNode).Scene <> nil) then
+          FField_initialPosition.EventOut.Send(FBack_initialPosition, TX3DNode(FField_initialPosition.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialPosition.EventOut.Send(FBack_initialPosition, Time);
+      finally
+        FFlushing_initialPosition := False;
+      end;
     end;
   end;
   if FDirty_initialOrientation then
@@ -3243,10 +3453,15 @@ begin
     begin
       FField_initialOrientation.Value := FinitialOrientation;
       FBack_initialOrientation.Value := FinitialOrientation;
-      if (FField_initialOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_initialOrientation.ParentNode).Scene <> nil) then
-        FField_initialOrientation.EventOut.Send(FBack_initialOrientation, TX3DNode(FField_initialOrientation.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialOrientation.EventOut.Send(FBack_initialOrientation, Time);
+      FFlushing_initialOrientation := True;
+      try
+        if (FField_initialOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_initialOrientation.ParentNode).Scene <> nil) then
+          FField_initialOrientation.EventOut.Send(FBack_initialOrientation, TX3DNode(FField_initialOrientation.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialOrientation.EventOut.Send(FBack_initialOrientation, Time);
+      finally
+        FFlushing_initialOrientation := False;
+      end;
     end;
   end;
   if FDirty_initialAimPoint then
@@ -3256,10 +3471,15 @@ begin
     begin
       FField_initialAimPoint.Value := FinitialAimPoint;
       FBack_initialAimPoint.Value := FinitialAimPoint;
-      if (FField_initialAimPoint.ParentNode is TX3DNode) and (TX3DNode(FField_initialAimPoint.ParentNode).Scene <> nil) then
-        FField_initialAimPoint.EventOut.Send(FBack_initialAimPoint, TX3DNode(FField_initialAimPoint.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialAimPoint.EventOut.Send(FBack_initialAimPoint, Time);
+      FFlushing_initialAimPoint := True;
+      try
+        if (FField_initialAimPoint.ParentNode is TX3DNode) and (TX3DNode(FField_initialAimPoint.ParentNode).Scene <> nil) then
+          FField_initialAimPoint.EventOut.Send(FBack_initialAimPoint, TX3DNode(FField_initialAimPoint.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialAimPoint.EventOut.Send(FBack_initialAimPoint, Time);
+      finally
+        FFlushing_initialAimPoint := False;
+      end;
     end;
   end;
   if FDirty_initialFieldOfView then
@@ -3269,10 +3489,15 @@ begin
     begin
       FField_initialFieldOfView.Value := FinitialFieldOfView;
       FBack_initialFieldOfView.Value := FinitialFieldOfView;
-      if (FField_initialFieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_initialFieldOfView.ParentNode).Scene <> nil) then
-        FField_initialFieldOfView.EventOut.Send(FBack_initialFieldOfView, TX3DNode(FField_initialFieldOfView.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialFieldOfView.EventOut.Send(FBack_initialFieldOfView, Time);
+      FFlushing_initialFieldOfView := True;
+      try
+        if (FField_initialFieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_initialFieldOfView.ParentNode).Scene <> nil) then
+          FField_initialFieldOfView.EventOut.Send(FBack_initialFieldOfView, TX3DNode(FField_initialFieldOfView.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialFieldOfView.EventOut.Send(FBack_initialFieldOfView, Time);
+      finally
+        FFlushing_initialFieldOfView := False;
+      end;
     end;
   end;
   if FDirty_initialFStop then
@@ -3282,10 +3507,15 @@ begin
     begin
       FField_initialFStop.Value := FinitialFStop;
       FBack_initialFStop.Value := FinitialFStop;
-      if (FField_initialFStop.ParentNode is TX3DNode) and (TX3DNode(FField_initialFStop.ParentNode).Scene <> nil) then
-        FField_initialFStop.EventOut.Send(FBack_initialFStop, TX3DNode(FField_initialFStop.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialFStop.EventOut.Send(FBack_initialFStop, Time);
+      FFlushing_initialFStop := True;
+      try
+        if (FField_initialFStop.ParentNode is TX3DNode) and (TX3DNode(FField_initialFStop.ParentNode).Scene <> nil) then
+          FField_initialFStop.EventOut.Send(FBack_initialFStop, TX3DNode(FField_initialFStop.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialFStop.EventOut.Send(FBack_initialFStop, Time);
+      finally
+        FFlushing_initialFStop := False;
+      end;
     end;
   end;
   if FDirty_initialFocusDistance then
@@ -3295,10 +3525,15 @@ begin
     begin
       FField_initialFocusDistance.Value := FinitialFocusDistance;
       FBack_initialFocusDistance.Value := FinitialFocusDistance;
-      if (FField_initialFocusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_initialFocusDistance.ParentNode).Scene <> nil) then
-        FField_initialFocusDistance.EventOut.Send(FBack_initialFocusDistance, TX3DNode(FField_initialFocusDistance.ParentNode).Scene.NextEventTime)
-      else
-        FField_initialFocusDistance.EventOut.Send(FBack_initialFocusDistance, Time);
+      FFlushing_initialFocusDistance := True;
+      try
+        if (FField_initialFocusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_initialFocusDistance.ParentNode).Scene <> nil) then
+          FField_initialFocusDistance.EventOut.Send(FBack_initialFocusDistance, TX3DNode(FField_initialFocusDistance.ParentNode).Scene.NextEventTime)
+        else
+          FField_initialFocusDistance.EventOut.Send(FBack_initialFocusDistance, Time);
+      finally
+        FFlushing_initialFocusDistance := False;
+      end;
     end;
   end;
   if FDirty_shotDuration then
@@ -3331,10 +3566,15 @@ begin
         FField_key.Items.Add(Fkey[_i]);
         FBack_key.Items.Add(Fkey[_i]);
       end;
-      if (FField_key.ParentNode is TX3DNode) and (TX3DNode(FField_key.ParentNode).Scene <> nil) then
-        FField_key.EventOut.Send(FBack_key, TX3DNode(FField_key.ParentNode).Scene.NextEventTime)
-      else
-        FField_key.EventOut.Send(FBack_key, Time);
+      FFlushing_key := True;
+      try
+        if (FField_key.ParentNode is TX3DNode) and (TX3DNode(FField_key.ParentNode).Scene <> nil) then
+          FField_key.EventOut.Send(FBack_key, TX3DNode(FField_key.ParentNode).Scene.NextEventTime)
+        else
+          FField_key.EventOut.Send(FBack_key, Time);
+      finally
+        FFlushing_key := False;
+      end;
     end;
   end;
   if FDirty_keyValuePosition then
@@ -3349,10 +3589,15 @@ begin
         FField_keyValuePosition.Items.Add(FkeyValuePosition[_i]);
         FBack_keyValuePosition.Items.Add(FkeyValuePosition[_i]);
       end;
-      if (FField_keyValuePosition.ParentNode is TX3DNode) and (TX3DNode(FField_keyValuePosition.ParentNode).Scene <> nil) then
-        FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, TX3DNode(FField_keyValuePosition.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, Time);
+      FFlushing_keyValuePosition := True;
+      try
+        if (FField_keyValuePosition.ParentNode is TX3DNode) and (TX3DNode(FField_keyValuePosition.ParentNode).Scene <> nil) then
+          FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, TX3DNode(FField_keyValuePosition.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValuePosition.EventOut.Send(FBack_keyValuePosition, Time);
+      finally
+        FFlushing_keyValuePosition := False;
+      end;
     end;
   end;
   if FDirty_keyValueOrientation then
@@ -3367,10 +3612,15 @@ begin
         FField_keyValueOrientation.Items.Add(FkeyValueOrientation[_i]);
         FBack_keyValueOrientation.Items.Add(FkeyValueOrientation[_i]);
       end;
-      if (FField_keyValueOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_keyValueOrientation.ParentNode).Scene <> nil) then
-        FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, TX3DNode(FField_keyValueOrientation.ParentNode).Scene.NextEventTime)
-      else
-        FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, Time);
+      FFlushing_keyValueOrientation := True;
+      try
+        if (FField_keyValueOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_keyValueOrientation.ParentNode).Scene <> nil) then
+          FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, TX3DNode(FField_keyValueOrientation.ParentNode).Scene.NextEventTime)
+        else
+          FField_keyValueOrientation.EventOut.Send(FBack_keyValueOrientation, Time);
+      finally
+        FFlushing_keyValueOrientation := False;
+      end;
     end;
   end;
 end;
@@ -3917,8 +4167,10 @@ end;
 
 procedure TScript107Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_description then Exit;
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
+  if not (Value is TSFString) then Exit;
   Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
@@ -3931,8 +4183,10 @@ end;
 
 procedure TScript107Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_enabled then Exit;
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
+  if not (Value is TSFBool) then Exit;
   Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
@@ -3947,6 +4201,7 @@ procedure TScript107Script.Set_moves(Value: TX3DField; const Time: TX3DTime);
 var
   _arg_eventValue: TScript107Script_MFNodeArray;
 begin
+  if FFlushing_moves then Exit;
   if (Time.Seconds = FLastTime_set_moves.Seconds) and (Time.PlusTicks = FLastTime_set_moves.PlusTicks) then Exit;
   FLastTime_set_moves := Time;
   _arg_eventValue := FieldToMFNode(Value);
@@ -3962,8 +4217,10 @@ end;
 
 procedure TScript107Script.Set_initialPosition(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialPosition then Exit;
   if (Time.Seconds = FLastTime_set_initialPosition.Seconds) and (Time.PlusTicks = FLastTime_set_initialPosition.PlusTicks) then Exit;
   FLastTime_set_initialPosition := Time;
+  if not (Value is TSFVec3f) then Exit;
   FinitialPosition := (TSFVec3f(Value)).Value;
   FDirty_initialPosition := True;
   FlushOutputs(Time);
@@ -3976,8 +4233,10 @@ end;
 
 procedure TScript107Script.Set_initialOrientation(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialOrientation then Exit;
   if (Time.Seconds = FLastTime_set_initialOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_initialOrientation.PlusTicks) then Exit;
   FLastTime_set_initialOrientation := Time;
+  if not (Value is TSFRotation) then Exit;
   FinitialOrientation := (TSFRotation(Value)).Value;
   FDirty_initialOrientation := True;
   FlushOutputs(Time);
@@ -3990,8 +4249,10 @@ end;
 
 procedure TScript107Script.Set_initialAimPoint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialAimPoint then Exit;
   if (Time.Seconds = FLastTime_set_initialAimPoint.Seconds) and (Time.PlusTicks = FLastTime_set_initialAimPoint.PlusTicks) then Exit;
   FLastTime_set_initialAimPoint := Time;
+  if not (Value is TSFVec3f) then Exit;
   FinitialAimPoint := (TSFVec3f(Value)).Value;
   FDirty_initialAimPoint := True;
   FlushOutputs(Time);
@@ -4004,8 +4265,10 @@ end;
 
 procedure TScript107Script.Set_initialFieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialFieldOfView then Exit;
   if (Time.Seconds = FLastTime_set_initialFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_initialFieldOfView.PlusTicks) then Exit;
   FLastTime_set_initialFieldOfView := Time;
+  if not (Value is TSFFloat) then Exit;
   FinitialFieldOfView := (TSFFloat(Value)).Value;
   FDirty_initialFieldOfView := True;
   FlushOutputs(Time);
@@ -4018,8 +4281,10 @@ end;
 
 procedure TScript107Script.Set_initialFStop(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialFStop then Exit;
   if (Time.Seconds = FLastTime_set_initialFStop.Seconds) and (Time.PlusTicks = FLastTime_set_initialFStop.PlusTicks) then Exit;
   FLastTime_set_initialFStop := Time;
+  if not (Value is TSFFloat) then Exit;
   FinitialFStop := (TSFFloat(Value)).Value;
   FDirty_initialFStop := True;
   FlushOutputs(Time);
@@ -4032,8 +4297,10 @@ end;
 
 procedure TScript107Script.Set_initialFocusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_initialFocusDistance then Exit;
   if (Time.Seconds = FLastTime_set_initialFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_initialFocusDistance.PlusTicks) then Exit;
   FLastTime_set_initialFocusDistance := Time;
+  if not (Value is TSFFloat) then Exit;
   FinitialFocusDistance := (TSFFloat(Value)).Value;
   FDirty_initialFocusDistance := True;
   FlushOutputs(Time);
@@ -4048,6 +4315,7 @@ procedure TScript107Script.Set_key(Value: TX3DField; const Time: TX3DTime);
 var
   _arg_eventValue: TScript107Script_MFFloatArray;
 begin
+  if FFlushing_key then Exit;
   if (Time.Seconds = FLastTime_set_key.Seconds) and (Time.PlusTicks = FLastTime_set_key.PlusTicks) then Exit;
   FLastTime_set_key := Time;
   _arg_eventValue := FieldToMFFloat(Value);
@@ -4065,6 +4333,7 @@ procedure TScript107Script.Set_keyValuePosition(Value: TX3DField; const Time: TX
 var
   _arg_eventValue: TScript107Script_MFVec3Array;
 begin
+  if FFlushing_keyValuePosition then Exit;
   if (Time.Seconds = FLastTime_set_keyValuePosition.Seconds) and (Time.PlusTicks = FLastTime_set_keyValuePosition.PlusTicks) then Exit;
   FLastTime_set_keyValuePosition := Time;
   _arg_eventValue := FieldToMFVec3(Value);
@@ -4082,6 +4351,7 @@ procedure TScript107Script.Set_keyValueOrientation(Value: TX3DField; const Time:
 var
   _arg_eventValue: TScript107Script_MFVec4Array;
 begin
+  if FFlushing_keyValueOrientation then Exit;
   if (Time.Seconds = FLastTime_set_keyValueOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_keyValueOrientation.PlusTicks) then Exit;
   FLastTime_set_keyValueOrientation := Time;
   _arg_eventValue := FieldToMFVec4(Value);
@@ -4123,42 +4393,52 @@ begin
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
   FDirty_description := False;
+  FFlushing_description := False;
   Fenabled := False;
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
   FDirty_enabled := False;
+  FFlushing_enabled := False;
   Fduration := 0.0;
   FField_duration := nil;
   FBack_duration := TSFFloat.Create(nil, False, 'duration', 0.0);
   FDirty_duration := False;
+  FFlushing_duration := False;
   FgoalPosition := Vector3(0, 0, 0);
   FField_goalPosition := nil;
   FBack_goalPosition := TSFVec3f.Create(nil, False, 'goalPosition', Vector3(0, 0, 0));
   FDirty_goalPosition := False;
+  FFlushing_goalPosition := False;
   FgoalOrientation := Vector4(0, 0, 1, 0);
   FField_goalOrientation := nil;
   FBack_goalOrientation := TSFRotation.Create(nil, False, 'goalOrientation', Vector4(0, 0, 1, 0));
   FDirty_goalOrientation := False;
+  FFlushing_goalOrientation := False;
   Ftracking := False;
   FField_tracking := nil;
   FBack_tracking := TSFBool.Create(nil, False, 'tracking', False);
   FDirty_tracking := False;
+  FFlushing_tracking := False;
   FgoalAimPoint := Vector3(0, 0, 0);
   FField_goalAimPoint := nil;
   FBack_goalAimPoint := TSFVec3f.Create(nil, False, 'goalAimPoint', Vector3(0, 0, 0));
   FDirty_goalAimPoint := False;
+  FFlushing_goalAimPoint := False;
   FgoalFieldOfView := 0.0;
   FField_goalFieldOfView := nil;
   FBack_goalFieldOfView := TSFFloat.Create(nil, False, 'goalFieldOfView', 0.0);
   FDirty_goalFieldOfView := False;
+  FFlushing_goalFieldOfView := False;
   FgoalFStop := 0.0;
   FField_goalFStop := nil;
   FBack_goalFStop := TSFFloat.Create(nil, False, 'goalFStop', 0.0);
   FDirty_goalFStop := False;
+  FFlushing_goalFStop := False;
   FgoalFocusDistance := 0.0;
   FField_goalFocusDistance := nil;
   FBack_goalFocusDistance := TSFFloat.Create(nil, False, 'goalFocusDistance', 0.0);
   FDirty_goalFocusDistance := False;
+  FFlushing_goalFocusDistance := False;
   FisActive := False;
   FEvent_isActive := nil;
   FBack_isActive := TSFBool.Create(nil, False, 'isActive', False);
@@ -4309,10 +4589,15 @@ begin
     begin
       FField_description.Value := Fdescription;
       FBack_description.Value := Fdescription;
-      if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
-        FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
-      else
-        FField_description.EventOut.Send(FBack_description, Time);
+      FFlushing_description := True;
+      try
+        if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
+          FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
+        else
+          FField_description.EventOut.Send(FBack_description, Time);
+      finally
+        FFlushing_description := False;
+      end;
     end;
   end;
   if FDirty_enabled then
@@ -4322,10 +4607,15 @@ begin
     begin
       FField_enabled.Value := Fenabled;
       FBack_enabled.Value := Fenabled;
-      if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
-        FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
-      else
-        FField_enabled.EventOut.Send(FBack_enabled, Time);
+      FFlushing_enabled := True;
+      try
+        if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
+          FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
+        else
+          FField_enabled.EventOut.Send(FBack_enabled, Time);
+      finally
+        FFlushing_enabled := False;
+      end;
     end;
   end;
   if FDirty_duration then
@@ -4335,10 +4625,15 @@ begin
     begin
       FField_duration.Value := Fduration;
       FBack_duration.Value := Fduration;
-      if (FField_duration.ParentNode is TX3DNode) and (TX3DNode(FField_duration.ParentNode).Scene <> nil) then
-        FField_duration.EventOut.Send(FBack_duration, TX3DNode(FField_duration.ParentNode).Scene.NextEventTime)
-      else
-        FField_duration.EventOut.Send(FBack_duration, Time);
+      FFlushing_duration := True;
+      try
+        if (FField_duration.ParentNode is TX3DNode) and (TX3DNode(FField_duration.ParentNode).Scene <> nil) then
+          FField_duration.EventOut.Send(FBack_duration, TX3DNode(FField_duration.ParentNode).Scene.NextEventTime)
+        else
+          FField_duration.EventOut.Send(FBack_duration, Time);
+      finally
+        FFlushing_duration := False;
+      end;
     end;
   end;
   if FDirty_goalPosition then
@@ -4348,10 +4643,15 @@ begin
     begin
       FField_goalPosition.Value := FgoalPosition;
       FBack_goalPosition.Value := FgoalPosition;
-      if (FField_goalPosition.ParentNode is TX3DNode) and (TX3DNode(FField_goalPosition.ParentNode).Scene <> nil) then
-        FField_goalPosition.EventOut.Send(FBack_goalPosition, TX3DNode(FField_goalPosition.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalPosition.EventOut.Send(FBack_goalPosition, Time);
+      FFlushing_goalPosition := True;
+      try
+        if (FField_goalPosition.ParentNode is TX3DNode) and (TX3DNode(FField_goalPosition.ParentNode).Scene <> nil) then
+          FField_goalPosition.EventOut.Send(FBack_goalPosition, TX3DNode(FField_goalPosition.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalPosition.EventOut.Send(FBack_goalPosition, Time);
+      finally
+        FFlushing_goalPosition := False;
+      end;
     end;
   end;
   if FDirty_goalOrientation then
@@ -4361,10 +4661,15 @@ begin
     begin
       FField_goalOrientation.Value := FgoalOrientation;
       FBack_goalOrientation.Value := FgoalOrientation;
-      if (FField_goalOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_goalOrientation.ParentNode).Scene <> nil) then
-        FField_goalOrientation.EventOut.Send(FBack_goalOrientation, TX3DNode(FField_goalOrientation.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalOrientation.EventOut.Send(FBack_goalOrientation, Time);
+      FFlushing_goalOrientation := True;
+      try
+        if (FField_goalOrientation.ParentNode is TX3DNode) and (TX3DNode(FField_goalOrientation.ParentNode).Scene <> nil) then
+          FField_goalOrientation.EventOut.Send(FBack_goalOrientation, TX3DNode(FField_goalOrientation.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalOrientation.EventOut.Send(FBack_goalOrientation, Time);
+      finally
+        FFlushing_goalOrientation := False;
+      end;
     end;
   end;
   if FDirty_tracking then
@@ -4374,10 +4679,15 @@ begin
     begin
       FField_tracking.Value := Ftracking;
       FBack_tracking.Value := Ftracking;
-      if (FField_tracking.ParentNode is TX3DNode) and (TX3DNode(FField_tracking.ParentNode).Scene <> nil) then
-        FField_tracking.EventOut.Send(FBack_tracking, TX3DNode(FField_tracking.ParentNode).Scene.NextEventTime)
-      else
-        FField_tracking.EventOut.Send(FBack_tracking, Time);
+      FFlushing_tracking := True;
+      try
+        if (FField_tracking.ParentNode is TX3DNode) and (TX3DNode(FField_tracking.ParentNode).Scene <> nil) then
+          FField_tracking.EventOut.Send(FBack_tracking, TX3DNode(FField_tracking.ParentNode).Scene.NextEventTime)
+        else
+          FField_tracking.EventOut.Send(FBack_tracking, Time);
+      finally
+        FFlushing_tracking := False;
+      end;
     end;
   end;
   if FDirty_goalAimPoint then
@@ -4387,10 +4697,15 @@ begin
     begin
       FField_goalAimPoint.Value := FgoalAimPoint;
       FBack_goalAimPoint.Value := FgoalAimPoint;
-      if (FField_goalAimPoint.ParentNode is TX3DNode) and (TX3DNode(FField_goalAimPoint.ParentNode).Scene <> nil) then
-        FField_goalAimPoint.EventOut.Send(FBack_goalAimPoint, TX3DNode(FField_goalAimPoint.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalAimPoint.EventOut.Send(FBack_goalAimPoint, Time);
+      FFlushing_goalAimPoint := True;
+      try
+        if (FField_goalAimPoint.ParentNode is TX3DNode) and (TX3DNode(FField_goalAimPoint.ParentNode).Scene <> nil) then
+          FField_goalAimPoint.EventOut.Send(FBack_goalAimPoint, TX3DNode(FField_goalAimPoint.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalAimPoint.EventOut.Send(FBack_goalAimPoint, Time);
+      finally
+        FFlushing_goalAimPoint := False;
+      end;
     end;
   end;
   if FDirty_goalFieldOfView then
@@ -4400,10 +4715,15 @@ begin
     begin
       FField_goalFieldOfView.Value := FgoalFieldOfView;
       FBack_goalFieldOfView.Value := FgoalFieldOfView;
-      if (FField_goalFieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_goalFieldOfView.ParentNode).Scene <> nil) then
-        FField_goalFieldOfView.EventOut.Send(FBack_goalFieldOfView, TX3DNode(FField_goalFieldOfView.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalFieldOfView.EventOut.Send(FBack_goalFieldOfView, Time);
+      FFlushing_goalFieldOfView := True;
+      try
+        if (FField_goalFieldOfView.ParentNode is TX3DNode) and (TX3DNode(FField_goalFieldOfView.ParentNode).Scene <> nil) then
+          FField_goalFieldOfView.EventOut.Send(FBack_goalFieldOfView, TX3DNode(FField_goalFieldOfView.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalFieldOfView.EventOut.Send(FBack_goalFieldOfView, Time);
+      finally
+        FFlushing_goalFieldOfView := False;
+      end;
     end;
   end;
   if FDirty_goalFStop then
@@ -4413,10 +4733,15 @@ begin
     begin
       FField_goalFStop.Value := FgoalFStop;
       FBack_goalFStop.Value := FgoalFStop;
-      if (FField_goalFStop.ParentNode is TX3DNode) and (TX3DNode(FField_goalFStop.ParentNode).Scene <> nil) then
-        FField_goalFStop.EventOut.Send(FBack_goalFStop, TX3DNode(FField_goalFStop.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalFStop.EventOut.Send(FBack_goalFStop, Time);
+      FFlushing_goalFStop := True;
+      try
+        if (FField_goalFStop.ParentNode is TX3DNode) and (TX3DNode(FField_goalFStop.ParentNode).Scene <> nil) then
+          FField_goalFStop.EventOut.Send(FBack_goalFStop, TX3DNode(FField_goalFStop.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalFStop.EventOut.Send(FBack_goalFStop, Time);
+      finally
+        FFlushing_goalFStop := False;
+      end;
     end;
   end;
   if FDirty_goalFocusDistance then
@@ -4426,10 +4751,15 @@ begin
     begin
       FField_goalFocusDistance.Value := FgoalFocusDistance;
       FBack_goalFocusDistance.Value := FgoalFocusDistance;
-      if (FField_goalFocusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_goalFocusDistance.ParentNode).Scene <> nil) then
-        FField_goalFocusDistance.EventOut.Send(FBack_goalFocusDistance, TX3DNode(FField_goalFocusDistance.ParentNode).Scene.NextEventTime)
-      else
-        FField_goalFocusDistance.EventOut.Send(FBack_goalFocusDistance, Time);
+      FFlushing_goalFocusDistance := True;
+      try
+        if (FField_goalFocusDistance.ParentNode is TX3DNode) and (TX3DNode(FField_goalFocusDistance.ParentNode).Scene <> nil) then
+          FField_goalFocusDistance.EventOut.Send(FBack_goalFocusDistance, TX3DNode(FField_goalFocusDistance.ParentNode).Scene.NextEventTime)
+        else
+          FField_goalFocusDistance.EventOut.Send(FBack_goalFocusDistance, Time);
+      finally
+        FFlushing_goalFocusDistance := False;
+      end;
     end;
   end;
   if FDirty_isActive then
@@ -4921,8 +5251,10 @@ procedure TScript138Script.Set_goalAimPoint(Value: TX3DField; const Time: TX3DTi
 var
   goalAimPoint_changed: TVector3;
 begin
+  if FFlushing_goalAimPoint then Exit;
   if (Time.Seconds = FLastTime_set_goalAimPoint.Seconds) and (Time.PlusTicks = FLastTime_set_goalAimPoint.PlusTicks) then Exit;
   FLastTime_set_goalAimPoint := Time;
+  if not (Value is TSFVec3f) then Exit;
   goalAimPoint_changed := (TSFVec3f(Value)).Value;
   TracePrint('goalAimPoint=' + FgoalAimPoint.ToString, Time);
   FlushOutputs(Time);
@@ -4935,8 +5267,10 @@ end;
 
 procedure TScript138Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_description then Exit;
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
+  if not (Value is TSFString) then Exit;
   Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
@@ -4949,8 +5283,10 @@ end;
 
 procedure TScript138Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_enabled then Exit;
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
+  if not (Value is TSFBool) then Exit;
   Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
@@ -4963,8 +5299,10 @@ end;
 
 procedure TScript138Script.Set_duration(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_duration then Exit;
   if (Time.Seconds = FLastTime_set_duration.Seconds) and (Time.PlusTicks = FLastTime_set_duration.PlusTicks) then Exit;
   FLastTime_set_duration := Time;
+  if not (Value is TSFFloat) then Exit;
   Fduration := (TSFFloat(Value)).Value;
   FDirty_duration := True;
   FlushOutputs(Time);
@@ -4977,8 +5315,10 @@ end;
 
 procedure TScript138Script.Set_goalPosition(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_goalPosition then Exit;
   if (Time.Seconds = FLastTime_set_goalPosition.Seconds) and (Time.PlusTicks = FLastTime_set_goalPosition.PlusTicks) then Exit;
   FLastTime_set_goalPosition := Time;
+  if not (Value is TSFVec3f) then Exit;
   FgoalPosition := (TSFVec3f(Value)).Value;
   FDirty_goalPosition := True;
   FlushOutputs(Time);
@@ -4991,8 +5331,10 @@ end;
 
 procedure TScript138Script.Set_goalOrientation(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_goalOrientation then Exit;
   if (Time.Seconds = FLastTime_set_goalOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_goalOrientation.PlusTicks) then Exit;
   FLastTime_set_goalOrientation := Time;
+  if not (Value is TSFRotation) then Exit;
   FgoalOrientation := (TSFRotation(Value)).Value;
   FDirty_goalOrientation := True;
   FlushOutputs(Time);
@@ -5005,8 +5347,10 @@ end;
 
 procedure TScript138Script.Set_tracking(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_tracking then Exit;
   if (Time.Seconds = FLastTime_set_tracking.Seconds) and (Time.PlusTicks = FLastTime_set_tracking.PlusTicks) then Exit;
   FLastTime_set_tracking := Time;
+  if not (Value is TSFBool) then Exit;
   Ftracking := (TSFBool(Value)).Value;
   FDirty_tracking := True;
   FlushOutputs(Time);
@@ -5019,8 +5363,10 @@ end;
 
 procedure TScript138Script.Set_goalFieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_goalFieldOfView then Exit;
   if (Time.Seconds = FLastTime_set_goalFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_goalFieldOfView.PlusTicks) then Exit;
   FLastTime_set_goalFieldOfView := Time;
+  if not (Value is TSFFloat) then Exit;
   FgoalFieldOfView := (TSFFloat(Value)).Value;
   FDirty_goalFieldOfView := True;
   FlushOutputs(Time);
@@ -5033,8 +5379,10 @@ end;
 
 procedure TScript138Script.Set_goalFStop(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_goalFStop then Exit;
   if (Time.Seconds = FLastTime_set_goalFStop.Seconds) and (Time.PlusTicks = FLastTime_set_goalFStop.PlusTicks) then Exit;
   FLastTime_set_goalFStop := Time;
+  if not (Value is TSFFloat) then Exit;
   FgoalFStop := (TSFFloat(Value)).Value;
   FDirty_goalFStop := True;
   FlushOutputs(Time);
@@ -5047,8 +5395,10 @@ end;
 
 procedure TScript138Script.Set_goalFocusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_goalFocusDistance then Exit;
   if (Time.Seconds = FLastTime_set_goalFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_goalFocusDistance.PlusTicks) then Exit;
   FLastTime_set_goalFocusDistance := Time;
+  if not (Value is TSFFloat) then Exit;
   FgoalFocusDistance := (TSFFloat(Value)).Value;
   FDirty_goalFocusDistance := True;
   FlushOutputs(Time);
@@ -5089,22 +5439,27 @@ begin
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
   FDirty_description := False;
+  FFlushing_description := False;
   Fenabled := False;
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
   FDirty_enabled := False;
+  FFlushing_enabled := False;
   FframeRate := 0.0;
   FField_frameRate := nil;
   FBack_frameRate := TSFFloat.Create(nil, False, 'frameRate', 0.0);
   FDirty_frameRate := False;
+  FFlushing_frameRate := False;
   FframeSize := Vector2(0, 0);
   FField_frameSize := nil;
   FBack_frameSize := TSFVec2f.Create(nil, False, 'frameSize', Vector2(0, 0));
   FDirty_frameSize := False;
+  FFlushing_frameSize := False;
   FpixelAspectRatio := 0.0;
   FField_pixelAspectRatio := nil;
   FBack_pixelAspectRatio := TSFFloat.Create(nil, False, 'pixelAspectRatio', 0.0);
   FDirty_pixelAspectRatio := False;
+  FFlushing_pixelAspectRatio := False;
   Fprogress := 0.0;
   FEvent_progress := nil;
   FBack_progress := TSFFloat.Create(nil, False, 'progress', 0.0);
@@ -5220,10 +5575,15 @@ begin
     begin
       FField_description.Value := Fdescription;
       FBack_description.Value := Fdescription;
-      if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
-        FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
-      else
-        FField_description.EventOut.Send(FBack_description, Time);
+      FFlushing_description := True;
+      try
+        if (FField_description.ParentNode is TX3DNode) and (TX3DNode(FField_description.ParentNode).Scene <> nil) then
+          FField_description.EventOut.Send(FBack_description, TX3DNode(FField_description.ParentNode).Scene.NextEventTime)
+        else
+          FField_description.EventOut.Send(FBack_description, Time);
+      finally
+        FFlushing_description := False;
+      end;
     end;
   end;
   if FDirty_enabled then
@@ -5233,10 +5593,15 @@ begin
     begin
       FField_enabled.Value := Fenabled;
       FBack_enabled.Value := Fenabled;
-      if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
-        FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
-      else
-        FField_enabled.EventOut.Send(FBack_enabled, Time);
+      FFlushing_enabled := True;
+      try
+        if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
+          FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
+        else
+          FField_enabled.EventOut.Send(FBack_enabled, Time);
+      finally
+        FFlushing_enabled := False;
+      end;
     end;
   end;
   if FDirty_frameRate then
@@ -5246,10 +5611,15 @@ begin
     begin
       FField_frameRate.Value := FframeRate;
       FBack_frameRate.Value := FframeRate;
-      if (FField_frameRate.ParentNode is TX3DNode) and (TX3DNode(FField_frameRate.ParentNode).Scene <> nil) then
-        FField_frameRate.EventOut.Send(FBack_frameRate, TX3DNode(FField_frameRate.ParentNode).Scene.NextEventTime)
-      else
-        FField_frameRate.EventOut.Send(FBack_frameRate, Time);
+      FFlushing_frameRate := True;
+      try
+        if (FField_frameRate.ParentNode is TX3DNode) and (TX3DNode(FField_frameRate.ParentNode).Scene <> nil) then
+          FField_frameRate.EventOut.Send(FBack_frameRate, TX3DNode(FField_frameRate.ParentNode).Scene.NextEventTime)
+        else
+          FField_frameRate.EventOut.Send(FBack_frameRate, Time);
+      finally
+        FFlushing_frameRate := False;
+      end;
     end;
   end;
   if FDirty_frameSize then
@@ -5259,10 +5629,15 @@ begin
     begin
       FField_frameSize.Value := FframeSize;
       FBack_frameSize.Value := FframeSize;
-      if (FField_frameSize.ParentNode is TX3DNode) and (TX3DNode(FField_frameSize.ParentNode).Scene <> nil) then
-        FField_frameSize.EventOut.Send(FBack_frameSize, TX3DNode(FField_frameSize.ParentNode).Scene.NextEventTime)
-      else
-        FField_frameSize.EventOut.Send(FBack_frameSize, Time);
+      FFlushing_frameSize := True;
+      try
+        if (FField_frameSize.ParentNode is TX3DNode) and (TX3DNode(FField_frameSize.ParentNode).Scene <> nil) then
+          FField_frameSize.EventOut.Send(FBack_frameSize, TX3DNode(FField_frameSize.ParentNode).Scene.NextEventTime)
+        else
+          FField_frameSize.EventOut.Send(FBack_frameSize, Time);
+      finally
+        FFlushing_frameSize := False;
+      end;
     end;
   end;
   if FDirty_pixelAspectRatio then
@@ -5272,10 +5647,15 @@ begin
     begin
       FField_pixelAspectRatio.Value := FpixelAspectRatio;
       FBack_pixelAspectRatio.Value := FpixelAspectRatio;
-      if (FField_pixelAspectRatio.ParentNode is TX3DNode) and (TX3DNode(FField_pixelAspectRatio.ParentNode).Scene <> nil) then
-        FField_pixelAspectRatio.EventOut.Send(FBack_pixelAspectRatio, TX3DNode(FField_pixelAspectRatio.ParentNode).Scene.NextEventTime)
-      else
-        FField_pixelAspectRatio.EventOut.Send(FBack_pixelAspectRatio, Time);
+      FFlushing_pixelAspectRatio := True;
+      try
+        if (FField_pixelAspectRatio.ParentNode is TX3DNode) and (TX3DNode(FField_pixelAspectRatio.ParentNode).Scene <> nil) then
+          FField_pixelAspectRatio.EventOut.Send(FBack_pixelAspectRatio, TX3DNode(FField_pixelAspectRatio.ParentNode).Scene.NextEventTime)
+        else
+          FField_pixelAspectRatio.EventOut.Send(FBack_pixelAspectRatio, Time);
+      finally
+        FFlushing_pixelAspectRatio := False;
+      end;
     end;
   end;
   if FDirty_progress then
@@ -5743,8 +6123,10 @@ end;
 
 procedure TScript165Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_description then Exit;
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
+  if not (Value is TSFString) then Exit;
   Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
@@ -5757,8 +6139,10 @@ end;
 
 procedure TScript165Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_enabled then Exit;
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
+  if not (Value is TSFBool) then Exit;
   Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
@@ -5771,8 +6155,10 @@ end;
 
 procedure TScript165Script.Set_frameRate(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_frameRate then Exit;
   if (Time.Seconds = FLastTime_set_frameRate.Seconds) and (Time.PlusTicks = FLastTime_set_frameRate.PlusTicks) then Exit;
   FLastTime_set_frameRate := Time;
+  if not (Value is TSFFloat) then Exit;
   FframeRate := (TSFFloat(Value)).Value;
   FDirty_frameRate := True;
   FlushOutputs(Time);
@@ -5785,8 +6171,10 @@ end;
 
 procedure TScript165Script.Set_frameSize(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_frameSize then Exit;
   if (Time.Seconds = FLastTime_set_frameSize.Seconds) and (Time.PlusTicks = FLastTime_set_frameSize.PlusTicks) then Exit;
   FLastTime_set_frameSize := Time;
+  if not (Value is TSFVec2f) then Exit;
   FframeSize := (TSFVec2f(Value)).Value;
   FDirty_frameSize := True;
   FlushOutputs(Time);
@@ -5799,8 +6187,10 @@ end;
 
 procedure TScript165Script.Set_pixelAspectRatio(Value: TX3DField; const Time: TX3DTime);
 begin
+  if FFlushing_pixelAspectRatio then Exit;
   if (Time.Seconds = FLastTime_set_pixelAspectRatio.Seconds) and (Time.PlusTicks = FLastTime_set_pixelAspectRatio.PlusTicks) then Exit;
   FLastTime_set_pixelAspectRatio := Time;
+  if not (Value is TSFFloat) then Exit;
   FpixelAspectRatio := (TSFFloat(Value)).Value;
   FDirty_pixelAspectRatio := True;
   FlushOutputs(Time);

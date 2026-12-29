@@ -608,12 +608,14 @@ end;
 
 procedure TScript4Script.CombinationEntered(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   Funlocked := (TSFBool(Value)).Value;
   FlushOutputs(Time);
 end;
 
 procedure TScript4Script.OpenVault(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFTime) then Exit;
   if Funlocked then
   begin
     FvaultUnlocked := (TSFTime(Value)).Value;

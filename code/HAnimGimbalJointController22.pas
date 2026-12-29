@@ -314,7 +314,9 @@ type
     procedure ApplyImport(const text: String; const fname: String; const Time: TX3DTime);
     procedure ImportNow(const Time: TX3DTime);
     procedure ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
+    procedure ExportHumanoid_Value(const t: Double; const Time: TX3DTime);
     procedure ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
+    procedure ImportHumanoid_Value(const t: Double; const Time: TX3DTime);
     function RootJ(const Time: TX3DTime): TX3DNode;
     function GetT(const Time: TX3DTime): TScript3068Script_MFFloatArray;
     function Fmt3(const v: Single; const Time: TX3DTime): String;
@@ -336,6 +338,7 @@ type
     procedure TypedT(Value: TX3DField; const Time: TX3DTime);
     procedure TypedFinalT(Value: TX3DField; const Time: TX3DTime);
     procedure ResetT(Value: TX3DField; const Time: TX3DTime);
+    procedure ResetT_Value(const t: Double; const Time: TX3DTime);
     function Actx(const Time: TX3DTime): Single;
     procedure Unlock(const Time: TX3DTime);
     procedure Beep(const f: Single; const d: Single; const L_type: String; const v: Single; const pan: Single; const delay: Single; const Time: TX3DTime);
@@ -577,12 +580,19 @@ type
     procedure RotY(Value: TX3DField; const Time: TX3DTime);
     procedure RotZ(Value: TX3DField; const Time: TX3DTime);
     procedure Next(Value: TX3DField; const Time: TX3DTime);
+    procedure Next_Value(const t: Double; const Time: TX3DTime);
     procedure Prev(Value: TX3DField; const Time: TX3DTime);
+    procedure Prev_Value(const t: Double; const Time: TX3DTime);
     procedure Up(Value: TX3DField; const Time: TX3DTime);
+    procedure Up_Value(const t: Double; const Time: TX3DTime);
     procedure Down(Value: TX3DField; const Time: TX3DTime);
+    procedure Down_Value(const t: Double; const Time: TX3DTime);
     procedure SibPrev(Value: TX3DField; const Time: TX3DTime);
+    procedure SibPrev_Value(const t: Double; const Time: TX3DTime);
     procedure SibNext(Value: TX3DField; const Time: TX3DTime);
+    procedure SibNext_Value(const t: Double; const Time: TX3DTime);
     procedure Reset(Value: TX3DField; const Time: TX3DTime);
+    procedure Reset_Value(const t: Double; const Time: TX3DTime);
     procedure Deselect(Value: TX3DField; const Time: TX3DTime);
     procedure Pick_humanoid_root(Value: TX3DField; const Time: TX3DTime);
     procedure Pick_sacroiliac(Value: TX3DField; const Time: TX3DTime);
@@ -7383,6 +7393,7 @@ end;
 
 procedure TScript3068Script.SlideX(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     Slide(0, (TSFVec3f(Value)).Value, Time);
   except
@@ -7395,6 +7406,7 @@ end;
 
 procedure TScript3068Script.SlideY(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     Slide(1, (TSFVec3f(Value)).Value, Time);
   except
@@ -7407,6 +7419,7 @@ end;
 
 procedure TScript3068Script.SlideZ(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     Slide(2, (TSFVec3f(Value)).Value, Time);
   except
@@ -7455,6 +7468,7 @@ end;
 
 procedure TScript3068Script.Typed(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFString) then Exit;
   try
     TypedIn((TSFString(Value)).Value, Time);
   except
@@ -7467,6 +7481,7 @@ end;
 
 procedure TScript3068Script.TypedFinal(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFString) then Exit;
   try
     TypedFinalIn((TSFString(Value)).Value, Time);
   except
@@ -8327,7 +8342,7 @@ begin
   end;
 end;
 
-procedure TScript3068Script.ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.ExportHumanoid_Value(const t: Double; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -8340,7 +8355,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  ExportHumanoid_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.ImportHumanoid_Value(const t: Double; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -8351,6 +8372,12 @@ begin
       SetIO('import error: ' + _E0.Message, Time);
     end;
   end;
+end;
+
+procedure TScript3068Script.ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  ImportHumanoid_Value(TSFTime(Value).Value, Time);
 end;
 
 function TScript3068Script.RootJ(const Time: TX3DTime): TX3DNode;
@@ -8550,6 +8577,7 @@ end;
 
 procedure TScript3068Script.SlideTX(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     SlideT(0, (TSFVec3f(Value)).Value, Time);
   except
@@ -8562,6 +8590,7 @@ end;
 
 procedure TScript3068Script.SlideTY(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     SlideT(1, (TSFVec3f(Value)).Value, Time);
   except
@@ -8574,6 +8603,7 @@ end;
 
 procedure TScript3068Script.SlideTZ(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFVec3f) then Exit;
   try
     SlideT(2, (TSFVec3f(Value)).Value, Time);
   except
@@ -8622,6 +8652,7 @@ end;
 
 procedure TScript3068Script.TypedT(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFString) then Exit;
   try
     TypedT_((TSFString(Value)).Value, Time);
   except
@@ -8634,6 +8665,7 @@ end;
 
 procedure TScript3068Script.TypedFinalT(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFString) then Exit;
   try
     TypedFinalT_((TSFString(Value)).Value, Time);
   except
@@ -8644,7 +8676,7 @@ begin
   end;
 end;
 
-procedure TScript3068Script.ResetT(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.ResetT_Value(const t: Double; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -8655,6 +8687,12 @@ begin
       Log('resetT error: ' + _E0.Message, Time);
     end;
   end;
+end;
+
+procedure TScript3068Script.ResetT(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  ResetT_Value(TSFTime(Value).Value, Time);
 end;
 
 function TScript3068Script.Actx(const Time: TX3DTime): Single;
@@ -10040,19 +10078,19 @@ begin
     end
     else if (_sw90 = 'e') then
     begin
-      ExportHumanoid(nil, Time);
+      ExportHumanoid_Value(0, Time);
     end
     else if (_sw90 = 'l') then
     begin
-      ImportHumanoid(nil, Time);
+      ImportHumanoid_Value(0, Time);
     end
     else if (_sw90 = 'n') or (_sw90 = 'PageDown') then
     begin
-      Next(nil, Time);
+      Next_Value(0, Time);
     end
     else if (_sw90 = 'p') or (_sw90 = 'PageUp') then
     begin
-      Prev(nil, Time);
+      Prev_Value(0, Time);
     end
     else if (_sw90 = 'x') or (_sw90 = 'y') or (_sw90 = 'z') then
     begin
@@ -10089,7 +10127,7 @@ begin
       end
       else
       begin
-        Up(nil, Time);
+        Up_Value(0, Time);
       end;
     end
     else if (_sw90 = 'ArrowDown') then
@@ -10100,7 +10138,7 @@ begin
       end
       else
       begin
-        Down(nil, Time);
+        Down_Value(0, Time);
       end;
     end
     else if (_sw90 = 'ArrowLeft') then
@@ -10111,7 +10149,7 @@ begin
       end
       else
       begin
-        SibPrev(nil, Time);
+        SibPrev_Value(0, Time);
       end;
     end
     else if (_sw90 = 'ArrowRight') then
@@ -10122,7 +10160,7 @@ begin
       end
       else
       begin
-        SibNext(nil, Time);
+        SibNext_Value(0, Time);
       end;
     end
     else if (_sw90 = 'Home') then
@@ -10162,11 +10200,11 @@ begin
     begin
       if Fmode = 'R' then
       begin
-        Reset(nil, Time);
+        Reset_Value(0, Time);
       end
       else if Fmode = 'T' then
       begin
-        ResetT(nil, Time);
+        ResetT_Value(0, Time);
       end
       else
       begin
@@ -10231,6 +10269,7 @@ end;
 
 procedure TScript3068Script.OvJ_humanoid_root(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'humanoid_root'), (TSFBool(Value)).Value, Time);
   except
@@ -10239,6 +10278,7 @@ end;
 
 procedure TScript3068Script.OvJ_sacroiliac(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'sacroiliac'), (TSFBool(Value)).Value, Time);
   except
@@ -10247,6 +10287,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_hip(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_hip'), (TSFBool(Value)).Value, Time);
   except
@@ -10255,6 +10296,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_knee(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_knee'), (TSFBool(Value)).Value, Time);
   except
@@ -10263,6 +10305,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_talocrural'), (TSFBool(Value)).Value, Time);
   except
@@ -10271,6 +10314,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_talocalcaneonavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -10279,6 +10323,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10287,6 +10332,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10295,6 +10341,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10303,6 +10350,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10311,6 +10359,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10319,6 +10368,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10327,6 +10377,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10335,6 +10386,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10343,6 +10395,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10351,6 +10404,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10359,6 +10413,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10367,6 +10422,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10375,6 +10431,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10383,6 +10440,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10391,6 +10449,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_calcaneocuboid'), (TSFBool(Value)).Value, Time);
   except
@@ -10399,6 +10458,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_transversetarsal'), (TSFBool(Value)).Value, Time);
   except
@@ -10407,6 +10467,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10415,6 +10476,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10423,6 +10485,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10431,6 +10494,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10439,6 +10503,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10447,6 +10512,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10455,6 +10521,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10463,6 +10530,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10471,6 +10539,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_hip(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_hip'), (TSFBool(Value)).Value, Time);
   except
@@ -10479,6 +10548,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_knee(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_knee'), (TSFBool(Value)).Value, Time);
   except
@@ -10487,6 +10557,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_talocrural'), (TSFBool(Value)).Value, Time);
   except
@@ -10495,6 +10566,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_talocalcaneonavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -10503,6 +10575,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10511,6 +10584,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10519,6 +10593,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10527,6 +10602,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10535,6 +10611,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10543,6 +10620,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10551,6 +10629,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10559,6 +10638,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10567,6 +10647,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -10575,6 +10656,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10583,6 +10665,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10591,6 +10674,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10599,6 +10683,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10607,6 +10692,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -10615,6 +10701,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_calcaneocuboid'), (TSFBool(Value)).Value, Time);
   except
@@ -10623,6 +10710,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_transversetarsal'), (TSFBool(Value)).Value, Time);
   except
@@ -10631,6 +10719,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10639,6 +10728,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10647,6 +10737,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10655,6 +10746,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -10663,6 +10755,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10671,6 +10764,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10679,6 +10773,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10687,6 +10782,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -10695,6 +10791,7 @@ end;
 
 procedure TScript3068Script.OvJ_vl5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl5'), (TSFBool(Value)).Value, Time);
   except
@@ -10703,6 +10800,7 @@ end;
 
 procedure TScript3068Script.OvJ_vl4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl4'), (TSFBool(Value)).Value, Time);
   except
@@ -10711,6 +10809,7 @@ end;
 
 procedure TScript3068Script.OvJ_vl3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl3'), (TSFBool(Value)).Value, Time);
   except
@@ -10719,6 +10818,7 @@ end;
 
 procedure TScript3068Script.OvJ_vl2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl2'), (TSFBool(Value)).Value, Time);
   except
@@ -10727,6 +10827,7 @@ end;
 
 procedure TScript3068Script.OvJ_vl1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl1'), (TSFBool(Value)).Value, Time);
   except
@@ -10735,6 +10836,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt12(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt12'), (TSFBool(Value)).Value, Time);
   except
@@ -10743,6 +10845,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt11(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt11'), (TSFBool(Value)).Value, Time);
   except
@@ -10751,6 +10854,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt10(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt10'), (TSFBool(Value)).Value, Time);
   except
@@ -10759,6 +10863,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt9(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt9'), (TSFBool(Value)).Value, Time);
   except
@@ -10767,6 +10872,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt8(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt8'), (TSFBool(Value)).Value, Time);
   except
@@ -10775,6 +10881,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt7(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt7'), (TSFBool(Value)).Value, Time);
   except
@@ -10783,6 +10890,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt6(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt6'), (TSFBool(Value)).Value, Time);
   except
@@ -10791,6 +10899,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt5'), (TSFBool(Value)).Value, Time);
   except
@@ -10799,6 +10908,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt4'), (TSFBool(Value)).Value, Time);
   except
@@ -10807,6 +10917,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt3'), (TSFBool(Value)).Value, Time);
   except
@@ -10815,6 +10926,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt2'), (TSFBool(Value)).Value, Time);
   except
@@ -10823,6 +10935,7 @@ end;
 
 procedure TScript3068Script.OvJ_vt1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt1'), (TSFBool(Value)).Value, Time);
   except
@@ -10831,6 +10944,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc7(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc7'), (TSFBool(Value)).Value, Time);
   except
@@ -10839,6 +10953,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc6(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc6'), (TSFBool(Value)).Value, Time);
   except
@@ -10847,6 +10962,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc5'), (TSFBool(Value)).Value, Time);
   except
@@ -10855,6 +10971,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc4'), (TSFBool(Value)).Value, Time);
   except
@@ -10863,6 +10980,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc3'), (TSFBool(Value)).Value, Time);
   except
@@ -10871,6 +10989,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc2'), (TSFBool(Value)).Value, Time);
   except
@@ -10879,6 +10998,7 @@ end;
 
 procedure TScript3068Script.OvJ_vc1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc1'), (TSFBool(Value)).Value, Time);
   except
@@ -10887,6 +11007,7 @@ end;
 
 procedure TScript3068Script.OvJ_skullbase(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'skullbase'), (TSFBool(Value)).Value, Time);
   except
@@ -10895,6 +11016,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyelid_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10903,6 +11025,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyelid_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10911,6 +11034,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyeball_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10919,6 +11043,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyeball_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10927,6 +11052,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyebrow_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10935,6 +11061,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyebrow_joint'), (TSFBool(Value)).Value, Time);
   except
@@ -10943,6 +11070,7 @@ end;
 
 procedure TScript3068Script.OvJ_temporomandibular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'temporomandibular'), (TSFBool(Value)).Value, Time);
   except
@@ -10951,6 +11079,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_sternoclavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -10959,6 +11088,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_acromioclavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -10967,6 +11097,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_shoulder'), (TSFBool(Value)).Value, Time);
   except
@@ -10975,6 +11106,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_elbow'), (TSFBool(Value)).Value, Time);
   except
@@ -10983,6 +11115,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_radiocarpal'), (TSFBool(Value)).Value, Time);
   except
@@ -10991,6 +11124,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -10999,6 +11133,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11007,6 +11142,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11015,6 +11151,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11023,6 +11160,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11031,6 +11169,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11039,6 +11178,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11047,6 +11187,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11055,6 +11196,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11063,6 +11205,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11071,6 +11214,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11079,6 +11223,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11087,6 +11232,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11095,6 +11241,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11103,6 +11250,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_4_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11111,6 +11259,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11119,6 +11268,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11127,6 +11277,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11135,6 +11286,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11143,6 +11295,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11151,6 +11304,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11159,6 +11313,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11167,6 +11322,7 @@ end;
 
 procedure TScript3068Script.OvJ_l_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11175,6 +11331,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_sternoclavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -11183,6 +11340,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_acromioclavicular'), (TSFBool(Value)).Value, Time);
   except
@@ -11191,6 +11349,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_shoulder'), (TSFBool(Value)).Value, Time);
   except
@@ -11199,6 +11358,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_elbow'), (TSFBool(Value)).Value, Time);
   except
@@ -11207,6 +11367,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_radiocarpal'), (TSFBool(Value)).Value, Time);
   except
@@ -11215,6 +11376,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11223,6 +11385,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11231,6 +11394,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11239,6 +11403,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
   except
@@ -11247,6 +11412,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11255,6 +11421,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11263,6 +11430,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11271,6 +11439,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11279,6 +11448,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
   except
@@ -11287,6 +11457,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11295,6 +11466,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11303,6 +11475,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11311,6 +11484,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11319,6 +11493,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
   except
@@ -11327,6 +11502,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_4_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11335,6 +11511,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11343,6 +11520,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11351,6 +11529,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11359,6 +11538,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
   except
@@ -11367,6 +11547,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11375,6 +11556,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11383,6 +11565,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11391,6 +11574,7 @@ end;
 
 procedure TScript3068Script.OvJ_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
   except
@@ -11399,176 +11583,211 @@ end;
 
 procedure TScript3068Script.OvB0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(2, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB3(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(3, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB4(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(4, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB5(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(5, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB6(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(6, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB7(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(7, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB8(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(8, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB9(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(9, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvB10(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBtn(10, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvSl0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(0, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTSl0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(0, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvRg0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(0, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvIn0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(0, 0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTIn0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(0, 1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcSl0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcTSl0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcRg0(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvSl1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(1, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTSl1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(1, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvRg1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(1, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvIn1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(1, 0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTIn1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(1, 1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcSl1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcTSl1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcRg1(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvSl2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(2, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTSl2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(2, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvRg2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverSlider(2, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvIn2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(2, 0, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.OvTIn2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   OverBox(2, 1, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcSl2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcTSl2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
 procedure TScript3068Script.AcRg2(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFBool) then Exit;
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
@@ -11703,6 +11922,7 @@ end;
 
 procedure TScript3068Script.RotX(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFRotation) then Exit;
   try
     Drag(0, (TSFRotation(Value)).Value, Time);
   except
@@ -11715,6 +11935,7 @@ end;
 
 procedure TScript3068Script.RotY(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFRotation) then Exit;
   try
     Drag(1, (TSFRotation(Value)).Value, Time);
   except
@@ -11727,6 +11948,7 @@ end;
 
 procedure TScript3068Script.RotZ(Value: TX3DField; const Time: TX3DTime);
 begin
+  if not (Value is TSFRotation) then Exit;
   try
     Drag(2, (TSFRotation(Value)).Value, Time);
   except
@@ -11737,7 +11959,7 @@ begin
   end;
 end;
 
-procedure TScript3068Script.Next(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.Next_Value(const t: Double; const Time: TX3DTime);
 var
   _cond98: Integer;
 begin
@@ -11760,7 +11982,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.Prev(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.Next(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  Next_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.Prev_Value(const t: Double; const Time: TX3DTime);
 var
   _cond99: Integer;
 begin
@@ -11783,7 +12011,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.Up(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.Prev(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  Prev_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.Up_Value(const t: Double; const Time: TX3DTime);
 var
   _cond100: String;
 begin
@@ -11813,7 +12047,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.Down(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.Up(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  Up_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.Down_Value(const t: Double; const Time: TX3DTime);
 var
   _cond101: String;
 begin
@@ -11843,7 +12083,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.SibPrev(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.Down(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  Down_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.SibPrev_Value(const t: Double; const Time: TX3DTime);
 var
   _cond102: String;
 begin
@@ -11873,7 +12119,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.SibNext(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.SibPrev(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  SibPrev_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.SibNext_Value(const t: Double; const Time: TX3DTime);
 var
   _cond103: String;
 begin
@@ -11903,7 +12155,13 @@ begin
   end;
 end;
 
-procedure TScript3068Script.Reset(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3068Script.SibNext(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  SibNext_Value(TSFTime(Value).Value, Time);
+end;
+
+procedure TScript3068Script.Reset_Value(const t: Double; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -11923,6 +12181,12 @@ begin
       Log('reset error: ' + _E0.Message, Time);
     end;
   end;
+end;
+
+procedure TScript3068Script.Reset(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFTime) then Exit;
+  Reset_Value(TSFTime(Value).Value, Time);
 end;
 
 procedure TScript3068Script.Deselect(Value: TX3DField; const Time: TX3DTime);

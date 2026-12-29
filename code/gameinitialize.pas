@@ -55,7 +55,7 @@ bumpyfreewrlsliders,
 // bumpyreducedurl,
 bumpyx_ite,
 // bumpyx_itesliders,
-// bumpyx_itesliders_sai,
+bumpyx_itesliders_sai,
 Bushes,
 CADPartChildNoTransformation,
 CadTeapot,
@@ -275,6 +275,8 @@ SheenCloth,
 SimpleShader,
 SingleMenuJin,
 sliders,
+x_itesliders,
+freewrlsliders,
 SmokeTestProgramOutputCanonical,
 SmokeTestProgramOutput_CommandLine,
 SmokeTestProgramOutput_CommandLineUnzipped,
@@ -321,7 +323,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 0.1;
+  SceneViewDuration = 10.0;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -403,6 +405,7 @@ end;
 
 procedure TSceneSlideshow.BuildPlaylist;
 begin
+{
 AddEntry('geobubbles', @Creategeobubbles, @RegistergeobubblesScripts, @DetachgeobubblesScripts);
 AddEntry('glflowers', @Createglflowers);
 AddEntry('plainflowers', @Createplainflowers);
@@ -448,7 +451,7 @@ AddEntry('bumpyfreewrlsliders', @Createbumpyfreewrlsliders, @Registerbumpyfreewr
 // AddEntry('bumpyreducedurl', @Createbumpyreducedurl, @RegisterbumpyreducedurlScripts, @DetachbumpyreducedurlScripts);
 AddEntry('bumpyx_ite', @Createbumpyx_ite);
 // AddEntry('bumpyx_itesliders', @Createbumpyx_itesliders, @Registerbumpyx_iteslidersScripts, @Detachbumpyx_iteslidersScripts);
-// AddEntry('bumpyx_itesliders_sai', @Createbumpyx_itesliders_sai, @Registerbumpyx_itesliders_saiScripts, @Detachbumpyx_itesliders_saiScripts);
+AddEntry('bumpyx_itesliders_sai', @Createbumpyx_itesliders_sai, @Registerbumpyx_itesliders_saiScripts, @Detachbumpyx_itesliders_saiScripts);
 AddEntry('Bushes', @CreateBushes);
 AddEntry('CADPartChildNoTransformation', @CreateCADPartChildNoTransformation);
 AddEntry('CadTeapot', @CreateCadTeapot);
@@ -500,6 +503,7 @@ AddEntry('gridBack', @CreategridBack);
 AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
 AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
 AddEntry('HAnimBehaviorPrototypes', @CreateHAnimBehaviorPrototypes);
+}
 AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
 AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
 AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
@@ -669,6 +673,8 @@ AddEntry('SimpleShader', @CreateSimpleShader);
 AddEntry('SingleMenuJin', @CreateSingleMenuJin, @RegisterSingleMenuJinScripts, @DetachSingleMenuJinScripts);
 // AddEntry('Size2tExample_revision2', @CreateSize2tExample_revision2);
 AddEntry('sliders', @Createsliders, @RegisterslidersScripts, @DetachslidersScripts);
+AddEntry('x_itesliders', @Createx_itesliders, @Registerx_iteslidersScripts, @Detachx_iteslidersScripts);
+AddEntry('freewrlsliders', @Createfreewrlsliders, @RegisterfreewrlslidersScripts, @DetachfreewrlslidersScripts);
 AddEntry('SmokeTestProgramOutputCanonical', @CreateSmokeTestProgramOutputCanonical, @RegisterSmokeTestProgramOutputCanonicalScripts, @DetachSmokeTestProgramOutputCanonicalScripts);
 AddEntry('SmokeTestProgramOutput_CommandLine', @CreateSmokeTestProgramOutput_CommandLine, @RegisterSmokeTestProgramOutput_CommandLineScripts, @DetachSmokeTestProgramOutput_CommandLineScripts);
 AddEntry('SmokeTestProgramOutput_CommandLineUnzipped', @CreateSmokeTestProgramOutput_CommandLineUnzipped, @RegisterSmokeTestProgramOutput_CommandLineUnzippedScripts, @DetachSmokeTestProgramOutput_CommandLineUnzippedScripts);

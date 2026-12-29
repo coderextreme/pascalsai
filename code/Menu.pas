@@ -715,6 +715,7 @@ procedure TScript55Script.TouchPoint(Value: TX3DField; const Time: TX3DTime);
 var
   index: Integer;
 begin
+  if not (Value is TSFVec3f) then Exit;
   WriteLn('Hit ' + (TSFVec3f(Value)).Value.ToString + ' ' + IntToStr(Fselection) + #10);
   index := Floor((FmenuCenterY - (TSFVec3f(Value)).Value.Y) / FitemHeight - 0.5);
   Fselection := index - 2;

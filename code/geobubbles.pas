@@ -67,14 +67,17 @@ type
     FField_val: TSFFloat;
     FBack_val: TSFFloat;
     FDirty_val: Boolean;
+    FFlushing_val: Boolean;
     Fpositions: TScript18Script_MFVec3DoubleArray;
     FField_positions: TMFVec3d;
     FBack_positions: TMFVec3d;
     FDirty_positions: Boolean;
+    FFlushing_positions: Boolean;
     Fposition: TScript18Script_MFVec3DoubleArray;
     FField_position: TMFVec3d;
     FBack_position: TMFVec3d;
     FDirty_position: Boolean;
+    FFlushing_position: Boolean;
     FMasterGain: Single;
     FTimers: TScript18Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -166,14 +169,17 @@ begin
   FField_val := nil;
   FBack_val := TSFFloat.Create(nil, False, 'val', 0.0);
   FDirty_val := False;
+  FFlushing_val := False;
   Fpositions := nil;
   FField_positions := nil;
   FBack_positions := TMFVec3d.CreateUndefined(nil, False, 'positions');
   FDirty_positions := False;
+  FFlushing_positions := False;
   Fposition := nil;
   FField_position := nil;
   FBack_position := TMFVec3d.CreateUndefined(nil, False, 'position');
   FDirty_position := False;
+  FFlushing_position := False;
   FField_val := AField_val;
   if AField_val <> nil then Fval := AField_val.Value;
   FField_positions := AField_positions;
@@ -227,10 +233,15 @@ begin
     begin
       FField_val.Value := Fval;
       FBack_val.Value := Fval;
-      if (FField_val.ParentNode is TX3DNode) and (TX3DNode(FField_val.ParentNode).Scene <> nil) then
-        FField_val.EventOut.Send(FBack_val, TX3DNode(FField_val.ParentNode).Scene.NextEventTime)
-      else
-        FField_val.EventOut.Send(FBack_val, Time);
+      FFlushing_val := True;
+      try
+        if (FField_val.ParentNode is TX3DNode) and (TX3DNode(FField_val.ParentNode).Scene <> nil) then
+          FField_val.EventOut.Send(FBack_val, TX3DNode(FField_val.ParentNode).Scene.NextEventTime)
+        else
+          FField_val.EventOut.Send(FBack_val, Time);
+      finally
+        FFlushing_val := False;
+      end;
     end;
   end;
   if FDirty_positions then
@@ -245,10 +256,15 @@ begin
         FField_positions.Items.Add(Fpositions[_i]);
         FBack_positions.Items.Add(Fpositions[_i]);
       end;
-      if (FField_positions.ParentNode is TX3DNode) and (TX3DNode(FField_positions.ParentNode).Scene <> nil) then
-        FField_positions.EventOut.Send(FBack_positions, TX3DNode(FField_positions.ParentNode).Scene.NextEventTime)
-      else
-        FField_positions.EventOut.Send(FBack_positions, Time);
+      FFlushing_positions := True;
+      try
+        if (FField_positions.ParentNode is TX3DNode) and (TX3DNode(FField_positions.ParentNode).Scene <> nil) then
+          FField_positions.EventOut.Send(FBack_positions, TX3DNode(FField_positions.ParentNode).Scene.NextEventTime)
+        else
+          FField_positions.EventOut.Send(FBack_positions, Time);
+      finally
+        FFlushing_positions := False;
+      end;
     end;
   end;
   if FDirty_position then
@@ -263,10 +279,15 @@ begin
         FField_position.Items.Add(Fposition[_i]);
         FBack_position.Items.Add(Fposition[_i]);
       end;
-      if (FField_position.ParentNode is TX3DNode) and (TX3DNode(FField_position.ParentNode).Scene <> nil) then
-        FField_position.EventOut.Send(FBack_position, TX3DNode(FField_position.ParentNode).Scene.NextEventTime)
-      else
-        FField_position.EventOut.Send(FBack_position, Time);
+      FFlushing_position := True;
+      try
+        if (FField_position.ParentNode is TX3DNode) and (TX3DNode(FField_position.ParentNode).Scene <> nil) then
+          FField_position.EventOut.Send(FBack_position, TX3DNode(FField_position.ParentNode).Scene.NextEventTime)
+        else
+          FField_position.EventOut.Send(FBack_position, Time);
+      finally
+        FFlushing_position := False;
+      end;
     end;
   end;
 end;
